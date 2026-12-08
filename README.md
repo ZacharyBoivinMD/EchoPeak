@@ -2,6 +2,8 @@
 
 **The point-of-care ultrasound climb.** Five prompts a day, 25 seconds each. Name one thing — any correct answer climbs the mountain, and the rarer your answer, the higher you scan. Only a run of zebras reaches the 5,000 m summit.
 
+No repeats: each player's daily scan starts on the day they first play and deals the whole bank like a deck — 228 prompts means 45 days without a repeat, then the deck reshuffles (and nothing seen in the last couple of weeks comes straight back).
+
 > "When you hear hoofbeats, think horses" — but the summit belongs to the zebras.
 
 | Tier | Climb |
@@ -59,7 +61,7 @@ Everything lives in [`web/prompts.js`](web/prompts.js). Add a block before the f
 - Matching ignores case, punctuation, apostrophes, plural *s*, and the words "sign/syndrome/disease", and forgives small typos. Add abbreviations as aliases (`pe`, `tapse`, `ij`…).
 - Don't use `"` inside text (or write it as `\"`).
 - Test an answer in the browser console: `EchoPeak.matchAnswer("aaa", "mural clot")`.
-- Note: changing the number of prompts reshuffles which five appear in the daily set.
+- New prompts join the rotation from the next reshuffle onward; each player's start date is stored on their device (`echopeak-start` in localStorage).
 
 ## Building the Mac app yourself
 

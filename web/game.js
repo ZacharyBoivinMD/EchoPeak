@@ -52,6 +52,55 @@
     return out;
   }
 
+  // ---------------- daily rotation (no repeats) ----------------
+  // The daily scan deals the whole bank like a deck: every prompt is used once before
+  // any prompt comes back. Each cycle is a seeded shuffle of all prompts; days are dealt
+  // from it in order, preferring five different categories. When a new cycle starts,
+  // prompts seen in the last few days go to the back so nothing returns right away.
+  // Prompts added to the bank later simply join the next cycles.
+  // Each player's rotation starts on the day they first play, so everyone begins at day 1.
+  const START_KEY = "echopeak-start";
+  const keyUTC = key => { const [y, m, d] = key.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  function startDate(key) {
+    let start = store.get(START_KEY, null);
+    if (!start) { start = key; store.set(START_KEY, start); }
+    return start;
+  }
+  const dayNum = key => Math.max(0, Math.round((keyUTC(key) - keyUTC(startDate(key))) / 864e5));
+  function cycleOrder(cycle, queued, recent) {
+    const order = PROMPTS.map(p => p.id).filter(id => !queued.has(id))
+      .map(id => [hashStr(`echopeak-cycle${cycle}-${id}`), id])
+      .sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    return order.filter(id => !recent.has(id)).concat(order.filter(id => recent.has(id)));
+  }
+  let rotation = null; // { day, queue, cycle, history } — dealt incrementally and cached
+  function dailyPicks(key) {
+    const target = dayNum(key);
+    if (!rotation || rotation.day > target) rotation = { day: -1, queue: [], cycle: 0, history: [] };
+    const gap = Math.max(1, Math.floor(PROMPTS.length / ROUNDS / 3)); // days kept away from the next cycle's front
+    let picks = null;
+    while (rotation.day < target) {
+      const r = rotation;
+      if (r.queue.length < ROUNDS) {
+        const recent = new Set(r.history.slice(-gap).flat());
+        r.queue = r.queue.concat(cycleOrder(r.cycle++, new Set(r.queue), recent));
+      }
+      // first pass: one prompt per category; second pass: top up from what's left in the cycle
+      const out = [], cats = new Set();
+      for (const id of r.queue) {
+        if (out.length === ROUNDS) break;
+        if (!cats.has(byId[id].cat)) { out.push(id); cats.add(byId[id].cat); }
+      }
+      for (const id of r.queue) { if (out.length === ROUNDS) break; if (!out.includes(id)) out.push(id); }
+      r.queue = r.queue.filter(id => !out.includes(id));
+      r.history.push(out);
+      if (r.history.length > gap) r.history.shift();
+      r.day++;
+      picks = out;
+    }
+    return picks || rotation.history[rotation.history.length - 1];
+  }
+
   // ---------------- answer matching ----------------
   const STOP = new Set(["the", "a", "an", "of", "on", "in", "with", "sign", "syndrome", "disease", "and", "or", "to", "from", "due", "for"]);
   function norm(s) {
@@ -309,7 +358,7 @@
     if (mode === "daily") {
       const saved = store.get(`echopeak-daily-${date}`, null);
       if (saved) { game = saved; if (game.results.length >= ROUNDS) return showFinal(); }
-      else game = { mode, date, ids: pickPrompts(mulberry32(hashStr("echopeak" + date))), round: 0, alt: 0, results: [] };
+      else game = { mode, date, ids: dailyPicks(date), round: 0, alt: 0, results: [] };
     } else {
       game = { mode, date, ids: pickPrompts(Math.random), round: 0, alt: 0, results: [] };
     }
@@ -330,16 +379,19 @@
     const done = store.get(`echopeak-daily-${date}`, null);
     const finished = done && done.results.length >= ROUNDS;
     const inProgress = done && !finished;
+    const started = store.get(START_KEY, null);
+    const scanDay = started ? Math.max(0, Math.round((keyUTC(date) - keyUTC(started)) / 864e5)) + 1 : 1;
+    const cycleDays = Math.floor(PROMPTS.length / ROUNDS);
     $("#hudMode").textContent = "STANDBY";
     if (!game) { setClimb(0); }
     con.innerHTML = `
-      <div class="eyebrow">The Daily Scan · ${esc(date)}</div>
+      <div class="eyebrow">The Daily Scan · ${esc(date)} · Day ${fmt(scanDay)}</div>
       <h1>Five prompts. Twenty-five seconds.<br>Climb the peak.</h1>
       <div class="quote">“When you hear hoofbeats, think horses.” — but the summit belongs to the zebras.</div>
       <p class="lede">Each prompt asks you to name <b>one thing</b> seen, done, or diagnosed with point-of-care ultrasound.
       Any correct answer climbs the mountain — the rarer your answer, the higher you scan.</p>
       <ul class="rules">
-        <li><b>5</b> prompts a day, the same for everyone.</li>
+        <li><b>5</b> new prompts a day — no repeats for your first ${fmt(cycleDays)} days, then the deck reshuffles.</li>
         <li><b>25s</b> to type one answer per prompt. ${TRIES} tries if your answer isn't recognized.</li>
         <li><b>5k</b> metres to the summit. Only a run of zebras gets you there.</li>
       </ul>
