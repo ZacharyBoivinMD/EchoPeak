@@ -1,0 +1,37 @@
+name: Build Mac app
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF_TYPE" == "tag" ]] || VERSION="$(cat VERSION)-dev"
+          ./build.sh "$VERSION"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EchoPeak-mac
+          path: dist/*.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          body: |
+            **Mac:** download `EchoPeak-mac-*.zip`, unzip, and move Echo Peak to Applications.
+            First launch: macOS will block it once because it isn't notarized — open System Settings → Privacy & Security and click **Open Anyway**.
+            Requires macOS 12+ (Apple Silicon or Intel).

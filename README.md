@@ -1,0 +1,96 @@
+# Echo Peak
+
+**The point-of-care ultrasound climb.** Five prompts a day, 25 seconds each. Name one thing — any correct answer climbs the mountain, and the rarer your answer, the higher you scan. Only a run of zebras reaches the 5,000 m summit.
+
+> "When you hear hoofbeats, think horses" — but the summit belongs to the zebras.
+
+| Tier | Climb |
+|---|---|
+| Common | +200 m |
+| Uncommon | +450 m |
+| Rare | +700 m |
+| Zebra 🦓 | +1,000 m |
+
+228 prompts and 3,382 accepted answers across lung, airway, cardiac (incl. TEE, diastology, valves), cardiac arrest, FAST/trauma, shock, vascular, abdominal, bowel, hepatobiliary, renal, testicular, male GU, OB/GYN, pediatrics, neonatal, ocular, head & neck (thyroid, lymph nodes), neuro (transcranial Doppler), MSK/soft tissue, procedures, nerve blocks (sonoanatomy, LAST, agents, safety, regional indications), physics, and POCUS program management (incl. AI, contrast ultrasound, research).
+
+*Educational game. Rarity tiers reflect how often learners name an answer, not disease prevalence. Not medical advice.*
+
+---
+
+## Download (Mac)
+
+1. Go to the [**Releases**](../../releases) page and download `EchoPeak-mac-<version>.zip`.
+2. Double-click the zip to unzip it, then drag **Echo Peak** into your Applications folder.
+3. **First launch only:** the app isn't signed with a paid Apple Developer ID, so macOS will block it the first time.
+   - Double-click **Echo Peak** → click **Done** (or **OK**) on the warning.
+   - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Echo Peak was blocked".
+   - Confirm with your password. After that it opens normally.
+
+   *Or, in Terminal:* `xattr -dr com.apple.quarantine "/Applications/Echo Peak.app"`
+
+Works on macOS 12 Monterey or later, on both Apple Silicon and Intel Macs.
+
+## Play in a browser (any computer)
+
+Open `web/index.html` in any modern browser — no install needed. If GitHub Pages is enabled for this repo (see below), it's also playable at `https://<your-username>.github.io/<repo-name>/`.
+
+---
+
+## Adding prompts
+
+Everything lives in [`web/prompts.js`](web/prompts.js). Add a block before the final `];`:
+
+```js
+  {
+    id: "aaa",                      // unique, no spaces
+    cat: "Vascular",                // category chip; daily picks avoid repeating a category
+    q: "Name a POCUS finding of an abdominal aortic aneurysm.",
+    a: [
+      // [tier, "Name players see", "alias|alias|alias"]
+      ["c", "Aortic diameter > 3 cm", "dilated aorta|enlarged aorta|aneurysm"],
+      ["u", "Mural thrombus", "thrombus|clot"],
+      ["r", "Retroperitoneal hematoma", "rp hematoma|retroperitoneal bleed"],
+      ["z", "Inflammatory aneurysm (periaortic halo)", "periaortic halo|inflammatory aaa"]
+    ]
+  },
+```
+
+- Tiers: `c` common, `u` uncommon, `r` rare, `z` zebra.
+- Matching ignores case, punctuation, apostrophes, plural *s*, and the words "sign/syndrome/disease", and forgives small typos. Add abbreviations as aliases (`pe`, `tapse`, `ij`…).
+- Don't use `"` inside text (or write it as `\"`).
+- Test an answer in the browser console: `EchoPeak.matchAnswer("aaa", "mural clot")`.
+- Note: changing the number of prompts reshuffles which five appear in the daily set.
+
+## Building the Mac app yourself
+
+Needs only Apple's Command Line Tools (`xcode-select --install`):
+
+```bash
+./build.sh 1.1.0
+```
+
+This produces `dist/Echo Peak.app` (universal) and `dist/EchoPeak-mac-1.1.0.zip`.
+
+## Publishing a release on GitHub
+
+The included workflow builds the Mac app on GitHub's servers whenever you push a version tag:
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+A few minutes later the zip appears on the Releases page. (You can also just upload `dist/EchoPeak-mac-*.zip` by hand under **Releases → Draft a new release**.)
+
+To turn on the browser version, go to the repo's **Settings → Pages** and set **Source** to **GitHub Actions**; the Pages workflow then publishes the `web/` folder on every push to `main`.
+
+## Project layout
+
+```
+web/            the game (HTML/CSS/JS) — shared by the browser and Mac versions
+  prompts.js    the prompt bank
+mac/main.m      native macOS window (WebKit) that hosts the game
+mac/make_icon.m draws the app icon at build time
+build.sh        builds the .app and zip
+.github/        GitHub Actions: Mac release build + GitHub Pages
+```
