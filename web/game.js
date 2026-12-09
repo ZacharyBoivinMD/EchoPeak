@@ -290,7 +290,7 @@
         <path d="M0 -34 L22 -28 L0 -22 Z" fill="var(--z)"/>
       </g>`;
     trailEl = $("#trail"); climbedEl = $("#climbed"); climberEl = $("#climber"); markersEl = $("#markers");
-    trailLen = trailEl.getTotalLength();
+    trailLen = TRAIL_LEN;
     climbedEl.style.strokeDasharray = `${trailLen} ${trailLen}`;
 
     const cg = $("#contours");
@@ -303,9 +303,18 @@
     setClimb(0);
   }
 
+  // Trail geometry is computed in plain JS rather than with SVG getPointAtLength():
+  // iPhone Safari throws on that while the scan is hidden (it is, on phones, during play),
+  // which used to stop the game right after an answer was scored.
+  const TRAIL_SEGS = TRAIL.slice(1).map((b, i) => { const a = TRAIL[i]; return { a, b, len: Math.hypot(b[0] - a[0], b[1] - a[1]) }; });
+  const TRAIL_LEN = TRAIL_SEGS.reduce((n, g) => n + g.len, 0);
   function pointAt(alt) {
-    const L = Math.max(0, Math.min(1, alt / SUMMIT)) * trailLen;
-    return trailEl.getPointAtLength(L);
+    let L = Math.max(0, Math.min(1, alt / SUMMIT)) * TRAIL_LEN;
+    for (const g of TRAIL_SEGS) {
+      if (L <= g.len) { const k = g.len ? L / g.len : 0; return { x: g.a[0] + (g.b[0] - g.a[0]) * k, y: g.a[1] + (g.b[1] - g.a[1]) * k }; }
+      L -= g.len;
+    }
+    const e = TRAIL[TRAIL.length - 1]; return { x: e[0], y: e[1] };
   }
   function setClimb(alt) {
     const p = pointAt(alt);
@@ -529,13 +538,12 @@
     game.results.push({ id: p.id, idx, tier, input, gained, timedOut, secs: Math.round(secs * 10) / 10 });
     game.round++;
     saveDaily();
-    SFX[tier || "x"]();
-    drawMarkers(game.results);
-    if (gained) animateClimb(from, game.alt);
-    showVerdict(p, idx, timedOut, input, gained);
-    drawDots();
-    // the full climb log is held back until the summit report; just move on
+    // the full climb log is held back until the summit report; just move on.
+    // Scheduled first so a sound or drawing hiccup can never leave the game stuck.
     advanceT = setTimeout(() => game.round >= ROUNDS ? showFinal() : startRound(), FLASH_MS);
+    showVerdict(p, idx, timedOut, input, gained);
+    try { SFX[tier || "x"](); } catch {}
+    try { drawMarkers(game.results); if (gained) animateClimb(from, game.alt); drawDots(); } catch (e) { console.error(e); }
   }
 
   function showVerdict(p, idx, timedOut, input, gained) {
