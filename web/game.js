@@ -356,6 +356,13 @@
   // ---------------- game state ----------------
   let game = null;       // { mode, date, ids, round, alt, results }
   let screen = "home";
+  // the page tags itself with the current screen so the phone layout can adapt (e.g. hide the scan while typing)
+  function setScreen(s) {
+    screen = s;
+    document.body.dataset.screen = s;
+    con.scrollTop = 0;
+    if (window.matchMedia("(max-width: 700px)").matches) window.scrollTo(0, 0);
+  }
   let timer = null;
   const con = $("#console");
 
@@ -380,7 +387,7 @@
 
   // ---------------- screens ----------------
   function showHome() {
-    screen = "home"; stopTimer();
+    setScreen("home"); stopTimer();
     const date = todayKey();
     const done = store.get(`echopeak-daily-${date}`, null);
     const finished = done && done.results.length >= ROUNDS;
@@ -415,7 +422,7 @@
   }
 
   function startRound() {
-    screen = "play";
+    setScreen("play");
     const p = byId[game.ids[game.round]];
     let triesLeft = TRIES;
     con.innerHTML = `
@@ -428,7 +435,7 @@
       <div class="timer" id="timer"><div id="timerFill"></div><span class="half" style="left:${(1 - FULL_SECONDS / SECONDS) * 100}%"></span></div>
       <div class="timerow"><span id="timerText">${SECONDS}.0 s</span><span id="speedText">Full points</span><span>ALT ${fmt(game.alt)} m</span></div>
       <form class="answer" id="answerForm" autocomplete="off">
-        <input id="answerInput" placeholder="Type one answer…" spellcheck="false" autocapitalize="off">
+        <input id="answerInput" placeholder="Type one answer…" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" enterkeyhint="go">
         <button class="btn primary" type="submit">Scan<span class="kbd">↵</span></button>
       </form>
       <div class="tries" id="tries"></div>
@@ -505,7 +512,7 @@
 
   // The full climb log (every accepted answer) is held back until the summit report.
   function showResult(p, idx, input, timedOut, gained, secs) {
-    screen = "result";
+    setScreen("result");
     const tier = idx === null ? null : p.a[idx][0];
     const last = game.round >= ROUNDS;
     const speed = tier && gained < TIERS[tier].m ? ` <span style="color:var(--muted)">(${secs.toFixed(1)} s · ${fmt(TIERS[tier].m)} at full speed)</span>` : "";
@@ -568,7 +575,7 @@
   }
 
   function showFinal() {
-    screen = "final"; stopTimer();
+    setScreen("final"); stopTimer();
     recordStats();
     drawMarkers(game.results);
     setClimb(game.alt);
@@ -612,7 +619,7 @@
   }
 
   function showStats() {
-    screen = "stats"; stopTimer();
+    setScreen("stats"); stopTimer();
     const s = Object.assign(defaultStats(), store.get(STATS_KEY, {}));
     const finds = s.dist.c + s.dist.u + s.dist.r + s.dist.z;
     const all = finds + s.dist.x;
@@ -651,11 +658,14 @@
   // ---------------- wiring ----------------
   document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => {
     if (screen === "play" && !confirm("Leave this climb? The current prompt will be lost.")) return;
-    if (screen === "play") { stopTimer(); screen = "home"; }
+    if (screen === "play") { stopTimer(); setScreen("home"); }
     b.dataset.nav === "stats" ? showStats() : showHome();
   });
   const soundBtn = $("#soundBtn");
-  const paintSound = () => soundBtn.textContent = `Sound: ${soundOn ? "on" : "off"}`;
+  const paintSound = () => {
+    soundBtn.innerHTML = `<span class="ico" aria-hidden="true">${soundOn ? "🔊" : "🔇"}</span><span class="lbl">Sound: ${soundOn ? "on" : "off"}</span>`;
+    soundBtn.setAttribute("aria-label", `Sound ${soundOn ? "on" : "off"}`);
+  };
   soundBtn.onclick = () => { soundOn = !soundOn; store.set("echopeak-sound", soundOn); paintSound(); };
   paintSound();
 
