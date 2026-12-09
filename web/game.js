@@ -421,49 +421,73 @@
     drawDots();
   }
 
-  function startRound() {
-    setScreen("play");
-    const p = byId[game.ids[game.round]];
-    let triesLeft = TRIES;
+  // The play screen is built once per climb and reused between prompts, so the same
+  // answer box stays focused and a phone keyboard stays open from one prompt to the next.
+  let triesLeft = TRIES;
+  let roundOver = false, advanceT = null;
+  const FLASH_MS = 1300; // how long the verdict shows before the next prompt loads
+  function playShell() {
+    if ($("#answerForm")) return;
     con.innerHTML = `
       <div class="playhead">
-        <div class="eyebrow">Prompt ${game.round + 1} of ${ROUNDS}</div>
-        <div class="cat">${esc(p.cat)}</div>
+        <div class="eyebrow" id="playEyebrow"></div>
+        <div class="cat" id="playCat"></div>
       </div>
-      <div class="prompt">${esc(p.q)}</div>
-      <div class="meta">${p.a.length} accepted answers · rarer answers climb higher</div>
+      <div class="prompt" id="playPrompt"></div>
+      <div class="meta" id="playMeta"></div>
       <div class="timer" id="timer"><div id="timerFill"></div><span class="half" style="left:${(1 - FULL_SECONDS / SECONDS) * 100}%"></span></div>
-      <div class="timerow"><span id="timerText">${SECONDS}.0 s</span><span id="speedText">Full points</span><span>ALT ${fmt(game.alt)} m</span></div>
+      <div class="timerow"><span id="timerText">${SECONDS}.0 s</span><span id="speedText">Full points</span><span id="altText"></span></div>
       <form class="answer" id="answerForm" autocomplete="off">
         <input id="answerInput" placeholder="Type one answer…" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" enterkeyhint="go">
         <button class="btn primary" type="submit">Scan<span class="kbd">↵</span></button>
       </form>
+      <div class="flash" id="flash"></div>
       <div class="tries" id="tries"></div>
       <div class="miss" id="miss"></div>
-      <div class="btnrow" style="margin-top:18px"><button class="btn ghost" id="giveUp">Pass</button></div>`;
+      <div class="btnrow" style="margin-top:18px"><button class="btn ghost" type="button" id="giveUp">Pass</button></div>`;
+    $("#answerForm").onsubmit = e => { e.preventDefault(); submitAnswer(); };
+    $("#giveUp").onclick = () => resolveRound(null, "", false, elapsed());
+  }
+  const renderTries = () => {
+    $("#tries").innerHTML = `Tries ${[...Array(TRIES)].map((_, i) => `<span class="pip ${i >= triesLeft ? "used" : ""}"></span>`).join("")}`;
+  };
+
+  function startRound() {
+    setScreen("play");
+    roundOver = false;
+    const p = byId[game.ids[game.round]];
+    playShell();
+    $("#playEyebrow").textContent = `Prompt ${game.round + 1} of ${ROUNDS}`;
+    $("#playCat").textContent = p.cat;
+    $("#playPrompt").textContent = p.q;
+    $("#playMeta").textContent = `${p.a.length} accepted answers · rarer answers climb higher`;
+    $("#altText").textContent = `ALT ${fmt(game.alt)} m`;
+    $("#miss").textContent = "";
+    const flash = $("#flash"); flash.className = "flash"; flash.innerHTML = "";
     const input = $("#answerInput");
-    const renderTries = () => {
-      $("#tries").innerHTML = `Tries ${[...Array(TRIES)].map((_, i) => `<span class="pip ${i >= triesLeft ? "used" : ""}"></span>`).join("")}`;
-    };
+    input.value = ""; input.classList.remove("shake");
+    triesLeft = TRIES;
     renderTries();
     input.focus();
-    $("#answerForm").onsubmit = e => {
-      e.preventDefault();
-      const val = input.value.trim();
-      if (!val) return;
-      const idx = matchAnswer(p, val);
-      if (idx !== null) return resolveRound(idx, val, false, elapsed());
-      triesLeft--;
-      SFX.miss();
-      renderTries();
-      input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
-      $("#miss").textContent = `“${val}” isn't in the climb log.${triesLeft ? " Try another." : ""}`;
-      input.select();
-      if (!triesLeft) resolveRound(null, val);
-    };
-    $("#giveUp").onclick = () => resolveRound(null, "", false, elapsed());
     startTimer();
     drawDots();
+  }
+
+  function submitAnswer() {
+    if (screen !== "play" || roundOver) return;
+    const input = $("#answerInput");
+    const val = input.value.trim();
+    if (!val) return;
+    const p = byId[game.ids[game.round]];
+    const idx = matchAnswer(p, val);
+    if (idx !== null) return resolveRound(idx, val, false, elapsed());
+    triesLeft--;
+    SFX.miss();
+    renderTries();
+    input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+    $("#miss").textContent = `“${val}” isn't in the climb log.${triesLeft ? " Try another." : ""}`;
+    input.select();
+    if (!triesLeft) resolveRound(null, val, false, elapsed());
   }
 
   let roundT0 = 0;
@@ -491,10 +515,11 @@
     };
     timer = requestAnimationFrame(tick);
   }
-  function stopTimer() { cancelAnimationFrame(timer); timer = null; }
+  function stopTimer() { cancelAnimationFrame(timer); timer = null; clearTimeout(advanceT); }
 
   function resolveRound(idx, input, timedOut = false, secs = SECONDS) {
-    if (screen !== "play") return;
+    if (screen !== "play" || roundOver) return;
+    roundOver = true;
     stopTimer();
     const p = byId[game.ids[game.round]];
     const tier = idx === null ? null : p.a[idx][0];
@@ -507,40 +532,22 @@
     SFX[tier || "x"]();
     drawMarkers(game.results);
     if (gained) animateClimb(from, game.alt);
-    showResult(p, idx, input, timedOut, gained, secs);
+    showVerdict(p, idx, timedOut, input, gained);
+    drawDots();
+    // the full climb log is held back until the summit report; just move on
+    advanceT = setTimeout(() => game.round >= ROUNDS ? showFinal() : startRound(), FLASH_MS);
   }
 
-  // The full climb log (every accepted answer) is held back until the summit report.
-  function showResult(p, idx, input, timedOut, gained, secs) {
-    setScreen("result");
+  function showVerdict(p, idx, timedOut, input, gained) {
     const tier = idx === null ? null : p.a[idx][0];
-    const last = game.round >= ROUNDS;
-    const speed = tier && gained < TIERS[tier].m ? ` <span style="color:var(--muted)">(${secs.toFixed(1)} s · ${fmt(TIERS[tier].m)} at full speed)</span>` : "";
-    const verdict = tier
-      ? `<div class="verdict ${tier}">
-           <div class="big" style="color:var(--${tier})">${TIERS[tier].name}${tier === "z" ? " 🦓" : ""} · +${fmt(gained)} m</div>
-           <div class="sub">You said “${esc(input)}” → <b style="color:var(--text)">${esc(p.a[idx][1])}</b>${speed}</div>
-         </div>`
-      : `<div class="verdict x">
-           <div class="big">${timedOut ? "Time's up" : input ? "No find" : "Passed"} · +0 m</div>
-           <div class="sub">${input ? `“${esc(input)}” wasn't recognized.` : "No answer this round."}</div>
-         </div>`;
-    con.innerHTML = `
-      <div class="playhead">
-        <div class="eyebrow">Prompt ${game.round} of ${ROUNDS} · result</div>
-        <div class="cat">${esc(p.cat)}</div>
-      </div>
-      <h2>${esc(p.q)}</h2>
-      ${verdict}
-      <p class="lede" style="color:var(--muted)">All accepted answers are revealed in the summit report.</p>
-      <div class="btnrow">
-        <button class="btn primary" id="nextBtn">${last ? "Summit report" : "Next prompt ▶"}<span class="kbd">↵</span></button>
-        <button class="btn ghost" id="homeBtn">Quit to home</button>
-      </div>`;
-    $("#nextBtn").onclick = () => last ? showFinal() : startRound();
-    $("#homeBtn").onclick = showHome;
-    $("#nextBtn").focus();
-    drawDots();
+    const el = $("#flash");
+    $("#miss").textContent = "";
+    $("#answerInput").value = "";
+    $("#altText").textContent = `ALT ${fmt(game.alt)} m`;
+    el.className = `flash show ${tier || "x"}`;
+    el.innerHTML = tier
+      ? `<b style="color:var(--${tier})">${TIERS[tier].name}${tier === "z" ? " 🦓" : ""} · +${fmt(gained)} m</b><span>${esc(p.a[idx][1])}</span>`
+      : `<b>${timedOut ? "Time's up" : input ? "Not recognized" : "Passed"} · +0 m</b>`;
   }
 
   function climbLog(p, idx) {
@@ -672,7 +679,6 @@
   document.addEventListener("keydown", e => {
     if (e.key !== "Enter" || e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
     if (screen === "home") newGame("daily");
-    else if (screen === "result") $("#nextBtn").click();
     else if (screen === "final") newGame("practice");
   });
 

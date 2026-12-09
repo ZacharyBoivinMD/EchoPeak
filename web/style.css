@@ -148,6 +148,18 @@ h2 { font-size: 26px; line-height: 1.25; margin: 10px 0 6px; font-weight: 650; }
 .pip { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .pip.used { background: #2a323c; }
 .miss { color: var(--bad); font-size: 14px; margin-top: 10px; min-height: 20px; }
+.flash {
+  display: none; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  margin-top: 14px; padding: 12px 16px; border-radius: 12px;
+  background: var(--panel-2); border: 1px solid var(--line);
+}
+.flash.show { display: flex; animation: flashIn .18s ease-out; }
+.flash.show ~ .tries, .flash.show ~ .miss { display: none; }
+@keyframes flashIn { from { opacity: 0; transform: translateY(4px); } }
+.flash b { font-size: 18px; }
+.flash span { color: var(--muted); font-size: 14px; }
+.flash.c { border-color: var(--c); } .flash.u { border-color: var(--u); }
+.flash.r { border-color: var(--r); } .flash.z { border-color: var(--z); box-shadow: 0 0 24px rgba(255,93,115,.15); }
 
 /* ---------- result ---------- */
 .verdict { border-radius: 12px; padding: 18px 20px; margin: 16px 0 18px; border: 1px solid var(--line); background: var(--panel-2); }
