@@ -1,6 +1,6 @@
 # Echo Peak
 
-**The point-of-care ultrasound climb.** Five prompts a day, 25 seconds each. Name one thing — any correct answer climbs the mountain, and the rarer your answer, the higher you scan. Only a run of zebras reaches the 5,000 m summit.
+**The point-of-care ultrasound climb.** Five prompts a day, 30 seconds each. Name one thing — any correct answer climbs the mountain, and the rarer your answer, the higher you scan. Answer within 15 seconds for full points; after that the points fall the longer you take. Every accepted answer is revealed in the summit report at the end. Only a run of zebras reaches the 5,000 m summit.
 
 No repeats: each player's daily scan starts on the day they first play and deals the whole bank like a deck — 365 prompts means 73 days without a repeat, then the deck reshuffles (and nothing seen in the last couple of weeks comes straight back).
 

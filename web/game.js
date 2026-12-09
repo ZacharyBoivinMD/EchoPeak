@@ -3,7 +3,9 @@
 
   // ---------------- config ----------------
   const ROUNDS = 5;
-  const SECONDS = 25;
+  const SECONDS = 30;      // time per prompt
+  const FULL_SECONDS = 15; // answer within this for full points; after it, points fall linearly
+  const MIN_SCORE = 0.1;   // a correct answer at the buzzer still earns 10% of its tier
   const TRIES = 3;
   const SUMMIT = 5000;
   const TIERS = {
@@ -31,6 +33,10 @@
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   };
+  // share of a tier's points earned for answering after `t` seconds
+  const speedMult = t => t <= FULL_SECONDS ? 1
+    : Math.max(MIN_SCORE, 1 - (1 - MIN_SCORE) * (t - FULL_SECONDS) / (SECONDS - FULL_SECONDS));
+  const scoreFor = (tier, t) => Math.round(TIERS[tier].m * speedMult(t) / 10) * 10;
   const rankFor = alt => RANKS.find(([min]) => alt >= min)[1];
 
   function mulberry32(a) {
@@ -381,22 +387,21 @@
     const inProgress = done && !finished;
     const started = store.get(START_KEY, null);
     const scanDay = started ? Math.max(0, Math.round((keyUTC(date) - keyUTC(started)) / 864e5)) + 1 : 1;
-    const cycleDays = Math.floor(PROMPTS.length / ROUNDS);
     $("#hudMode").textContent = "STANDBY";
     if (!game) { setClimb(0); }
     con.innerHTML = `
       <div class="eyebrow">The Daily Scan · ${esc(date)} · Day ${fmt(scanDay)}</div>
-      <h1>Five prompts. Twenty-five seconds.<br>Climb the peak.</h1>
+      <h1>Five prompts. Thirty seconds.<br>Climb the peak.</h1>
       <div class="quote">“When you hear hoofbeats, think horses.” — but the summit belongs to the zebras.</div>
       <p class="lede">Each prompt asks you to name <b>one thing</b> seen, done, or diagnosed with point-of-care ultrasound.
       Any correct answer climbs the mountain — the rarer your answer, the higher you scan.</p>
       <ul class="rules">
-        <li><b>5</b> new prompts a day — no repeats for your first ${fmt(cycleDays)} days, then the deck reshuffles.</li>
-        <li><b>25s</b> to type one answer per prompt. ${TRIES} tries if your answer isn't recognized.</li>
+        <li><b>5</b> new prompts a day. Every accepted answer is revealed in the summit report.</li>
+        <li><b>${SECONDS}s</b> to type one answer per prompt. Full points in the first ${FULL_SECONDS}s, then they drop the longer you take. ${TRIES} tries if your answer isn't recognized.</li>
         <li><b>5k</b> metres to the summit. Only a run of zebras gets you there.</li>
       </ul>
       <div class="tiers">
-        ${Object.entries(TIERS).map(([k, t]) => `<div class="tier ${k}"><div class="name">${t.name}</div><div class="m">+${fmt(t.m)} m</div></div>`).join("")}
+        ${Object.entries(TIERS).map(([k, t]) => `<div class="tier ${k}"><div class="name">${t.name}</div><div class="m">up to +${fmt(t.m)} m</div></div>`).join("")}
       </div>
       <div class="btnrow">
         <button class="btn primary" id="playDaily">${finished ? "See today's result" : inProgress ? "Resume today's climb" : "Start today's climb"}<span class="kbd">↵</span></button>
@@ -420,8 +425,8 @@
       </div>
       <div class="prompt">${esc(p.q)}</div>
       <div class="meta">${p.a.length} accepted answers · rarer answers climb higher</div>
-      <div class="timer" id="timer"><div id="timerFill"></div></div>
-      <div class="timerow"><span id="timerText">${SECONDS}.0 s</span><span>ALT ${fmt(game.alt)} m</span></div>
+      <div class="timer" id="timer"><div id="timerFill"></div><span class="half" style="left:${(1 - FULL_SECONDS / SECONDS) * 100}%"></span></div>
+      <div class="timerow"><span id="timerText">${SECONDS}.0 s</span><span id="speedText">Full points</span><span>ALT ${fmt(game.alt)} m</span></div>
       <form class="answer" id="answerForm" autocomplete="off">
         <input id="answerInput" placeholder="Type one answer…" spellcheck="false" autocapitalize="off">
         <button class="btn primary" type="submit">Scan<span class="kbd">↵</span></button>
@@ -440,7 +445,7 @@
       const val = input.value.trim();
       if (!val) return;
       const idx = matchAnswer(p, val);
-      if (idx !== null) return resolveRound(idx, val);
+      if (idx !== null) return resolveRound(idx, val, false, elapsed());
       triesLeft--;
       SFX.miss();
       renderTries();
@@ -449,14 +454,16 @@
       input.select();
       if (!triesLeft) resolveRound(null, val);
     };
-    $("#giveUp").onclick = () => resolveRound(null, "");
+    $("#giveUp").onclick = () => resolveRound(null, "", false, elapsed());
     startTimer();
     drawDots();
   }
 
+  let roundT0 = 0;
+  const elapsed = () => Math.min(SECONDS, (performance.now() - roundT0) / 1000);
   function startTimer() {
     stopTimer();
-    const t0 = performance.now();
+    const t0 = roundT0 = performance.now();
     let lastSec = SECONDS;
     const tick = now => {
       const left = Math.max(0, SECONDS - (now - t0) / 1000);
@@ -464,51 +471,53 @@
       fill.style.transform = `scaleX(${left / SECONDS})`;
       $("#timerText").textContent = `${left.toFixed(1)} s`;
       $("#timer").classList.toggle("low", left <= 5);
+      $("#timer").classList.toggle("decay", SECONDS - left > FULL_SECONDS);
+      const used = SECONDS - left;
+      $("#speedText").textContent = used <= FULL_SECONDS
+        ? `Full points · ${(FULL_SECONDS - used).toFixed(1)} s`
+        : `Points ×${Math.round(speedMult(used) * 100)}%`;
       const s = Math.ceil(left);
       if (s < lastSec && s <= 5 && s > 0) SFX.tick();
       lastSec = s;
-      if (left <= 0) { const v = $("#answerInput"); resolveRound(null, v ? v.value.trim() : "", true); return; }
+      if (left <= 0) { const v = $("#answerInput"); resolveRound(null, v ? v.value.trim() : "", true, SECONDS); return; }
       timer = requestAnimationFrame(tick);
     };
     timer = requestAnimationFrame(tick);
   }
   function stopTimer() { cancelAnimationFrame(timer); timer = null; }
 
-  function resolveRound(idx, input, timedOut = false) {
+  function resolveRound(idx, input, timedOut = false, secs = SECONDS) {
     if (screen !== "play") return;
     stopTimer();
     const p = byId[game.ids[game.round]];
     const tier = idx === null ? null : p.a[idx][0];
-    const gained = tier ? TIERS[tier].m : 0;
+    const gained = tier ? scoreFor(tier, secs) : 0;
     const from = game.alt;
     game.alt = Math.min(SUMMIT, game.alt + gained);
-    game.results.push({ id: p.id, idx, tier, input, gained, timedOut });
+    game.results.push({ id: p.id, idx, tier, input, gained, timedOut, secs: Math.round(secs * 10) / 10 });
     game.round++;
     saveDaily();
     SFX[tier || "x"]();
     drawMarkers(game.results);
     if (gained) animateClimb(from, game.alt);
-    showResult(p, idx, input, timedOut, gained);
+    showResult(p, idx, input, timedOut, gained, secs);
   }
 
-  function showResult(p, idx, input, timedOut, gained) {
+  // The full climb log (every accepted answer) is held back until the summit report.
+  function showResult(p, idx, input, timedOut, gained, secs) {
     screen = "result";
     const tier = idx === null ? null : p.a[idx][0];
     const last = game.round >= ROUNDS;
+    const speed = tier && gained < TIERS[tier].m ? ` <span style="color:var(--muted)">(${secs.toFixed(1)} s · ${fmt(TIERS[tier].m)} at full speed)</span>` : "";
     const verdict = tier
       ? `<div class="verdict ${tier}">
            <div class="big" style="color:var(--${tier})">${TIERS[tier].name}${tier === "z" ? " 🦓" : ""} · +${fmt(gained)} m</div>
-           <div class="sub">You said “${esc(input)}” → <b style="color:var(--text)">${esc(p.a[idx][1])}</b></div>
+           <div class="sub">You said “${esc(input)}” → <b style="color:var(--text)">${esc(p.a[idx][1])}</b>${speed}</div>
          </div>`
       : `<div class="verdict x">
            <div class="big">${timedOut ? "Time's up" : input ? "No find" : "Passed"} · +0 m</div>
-           <div class="sub">${input ? `“${esc(input)}” wasn't recognized.` : "No answer this round."} Here's what was on the scan:</div>
+           <div class="sub">${input ? `“${esc(input)}” wasn't recognized.` : "No answer this round."}</div>
          </div>`;
-    const groups = ["z", "r", "u", "c"].map(t => {
-      const items = p.a.map((a, i) => [a, i]).filter(([a]) => a[0] === t);
-      if (!items.length) return "";
-      return `<div class="${t}"><h4>${TIERS[t].name} · +${fmt(TIERS[t].m)}</h4><ul>${items.map(([a, i]) => `<li class="${i === idx ? "mine" : ""}">${esc(a[1])}</li>`).join("")}</ul></div>`;
-    }).join("");
     con.innerHTML = `
       <div class="playhead">
         <div class="eyebrow">Prompt ${game.round} of ${ROUNDS} · result</div>
@@ -516,8 +525,7 @@
       </div>
       <h2>${esc(p.q)}</h2>
       ${verdict}
-      <div class="eyebrow" style="color:var(--muted);margin-bottom:10px">Climb log · higher = rarer</div>
-      <div class="log">${groups}</div>
+      <p class="lede" style="color:var(--muted)">All accepted answers are revealed in the summit report.</p>
       <div class="btnrow">
         <button class="btn primary" id="nextBtn">${last ? "Summit report" : "Next prompt ▶"}<span class="kbd">↵</span></button>
         <button class="btn ghost" id="homeBtn">Quit to home</button>
@@ -526,6 +534,14 @@
     $("#homeBtn").onclick = showHome;
     $("#nextBtn").focus();
     drawDots();
+  }
+
+  function climbLog(p, idx) {
+    return ["z", "r", "u", "c"].map(t => {
+      const items = p.a.map((a, i) => [a, i]).filter(([a]) => a[0] === t);
+      if (!items.length) return "";
+      return `<div class="${t}"><h4>${TIERS[t].name} · +${fmt(TIERS[t].m)}</h4><ul>${items.map(([a, i]) => `<li class="${i === idx ? "mine" : ""}">${esc(a[1])}</li>`).join("")}</ul></div>`;
+    }).join("");
   }
 
   function shareText() {
@@ -560,10 +576,14 @@
     const rows = game.results.map((r, i) => {
       const p = byId[r.id];
       const ans = r.tier ? p.a[r.idx][1] : (r.timedOut ? "Time's up" : r.input ? `“${r.input}” (not recognized)` : "Passed");
-      return `<div class="srow">
-        <div class="dot ${r.tier || "x"}"></div>
-        <div><div class="q">${i + 1}. ${esc(p.q)}</div><div class="a">${esc(ans)}</div></div>
-        <div class="m" style="color:${r.tier ? `var(--${r.tier})` : "var(--muted)"}">+${fmt(r.gained)}</div>
+      const time = r.tier && r.secs != null ? ` · ${r.secs.toFixed(1)} s` : "";
+      return `<div class="sblock">
+        <div class="srow">
+          <div class="dot ${r.tier || "x"}"></div>
+          <div><div class="q">${i + 1}. ${esc(p.q)}</div><div class="a">${esc(ans)}<span class="t">${time}</span></div></div>
+          <div class="m" style="color:${r.tier ? `var(--${r.tier})` : "var(--muted)"}">+${fmt(r.gained)}</div>
+        </div>
+        <div class="log">${climbLog(p, r.idx)}</div>
       </div>`;
     }).join("");
     con.innerHTML = `
