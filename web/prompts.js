@@ -4981,5 +4981,753 @@ window.ECHO_PROMPTS = [
       ["z", "Intraclass correlation coefficient", "icc|intraclass correlation|intraclass"],
       ["z", "Youden index", "youden|youden j"]
     ]
+  },
+  {
+    id: "k_lapropfactor",
+    cat: "Nerve blocks",
+    q: "Name a property of a local anesthetic that determines its potency, onset, or duration.",
+    a: [
+      ["c", "Lipid solubility (potency)", "lipid solubility|lipophilicity|fat solubility|lipid"],
+      ["c", "Protein binding (duration)", "protein binding|protein bound|albumin binding"],
+      ["c", "pKa (onset of action)", "pka|ionization|dissociation constant"],
+      ["u", "Dose / concentration", "dose|concentration|volume|mass of drug"],
+      ["u", "Vasodilator activity of the drug", "vasodilation|vasodilator activity|vascular effect"],
+      ["u", "Tissue pH (acidic tissue slows onset)", "tissue ph|ph of tissue|infected tissue|acidic tissue"],
+      ["u", "Site of injection / vascularity", "vascularity|injection site|site of injection|perfusion"],
+      ["r", "Epinephrine added (prolongs duration)", "epinephrine|vasoconstrictor|adrenaline"],
+      ["r", "Alkalinization with bicarbonate", "bicarbonate|buffering|alkalinization|sodium bicarb"],
+      ["r", "Nerve fiber size / myelination", "fiber size|myelination|nerve diameter|myelinated"],
+      ["z", "Stereoisomer (S-enantiomer less toxic and longer acting)", "stereoisomer|enantiomer|chirality|s enantiomer|optical isomer"]
+    ]
+  },
+  {
+    id: "k_latoxrisk",
+    cat: "Nerve blocks",
+    q: "Name a patient or technical factor that increases the risk of local anesthetic systemic toxicity.",
+    a: [
+      ["c", "Excessive total dose", "overdose|high dose|excess dose|too much local|dose exceeded"],
+      ["c", "Intravascular injection", "intravascular|inadvertent intravenous|intravenous injection|vessel puncture"],
+      ["c", "Highly vascular injection site", "vascular site|intercostal|vascularity|high absorption site"],
+      ["u", "Low body weight / small or frail patient", "low body weight|frail|small patient|elderly|thin patient"],
+      ["u", "Low protein states (malnutrition, chronic illness)", "low protein|hypoalbuminemia|malnutrition|decreased protein binding"],
+      ["u", "Liver failure", "hepatic failure|liver disease|hepatic impairment|cirrhosis"],
+      ["u", "Renal failure", "kidney failure|renal disease|renal impairment|ckd"],
+      ["u", "Acidosis", "acidemia|low ph|metabolic acidosis"],
+      ["u", "Choice of agent (bupivacaine most cardiotoxic)", "bupivacaine|agent choice|cardiotoxic agent|drug choice"],
+      ["r", "Pregnancy", "pregnant|gravid"],
+      ["r", "Extremes of age (neonate or infant)", "neonate|infant|young age|age extremes|pediatric"],
+      ["r", "Heart failure / low cardiac output", "heart failure|low cardiac output|cardiac disease|reduced hepatic blood flow"],
+      ["z", "Pre-existing conduction disease", "conduction disease|heart block|conduction defect|av block"],
+      ["z", "Drugs reducing amide clearance (CYP inhibitors)", "cyp inhibitor|cyp1a2 inhibitor|cimetidine|drug interaction|fluvoxamine"],
+      ["z", "Hypercapnia", "hypercarbia|high co2|respiratory acidosis"]
+    ]
+  },
+  {
+    id: "k_isbneedlerisk",
+    cat: "Nerve blocks",
+    q: "Name a structure at risk from the needle path during an interscalene block.",
+    a: [
+      ["c", "Phrenic nerve", "phrenic"],
+      ["c", "Pleura / lung (pneumothorax)", "pleura|lung|pneumothorax"],
+      ["c", "Internal jugular vein", "internal jugular|ij vein|jugular vein|jugular"],
+      ["c", "Carotid artery", "carotid"],
+      ["u", "Vertebral artery", "vertebral artery"],
+      ["u", "Spinal cord / epidural or subarachnoid space", "spinal cord|epidural space|intrathecal|subarachnoid|neuraxial"],
+      ["u", "Dorsal scapular nerve", "dorsal scapular nerve"],
+      ["u", "Long thoracic nerve", "long thoracic nerve"],
+      ["u", "External jugular vein", "external jugular|ej vein"],
+      ["u", "Cervical sympathetic chain / stellate ganglion", "sympathetic chain|stellate ganglion|cervical ganglion|sympathetic trunk"],
+      ["r", "Recurrent laryngeal nerve", "recurrent laryngeal|vocal cord nerve"],
+      ["r", "Transverse cervical artery", "transverse cervical artery"],
+      ["r", "Suprascapular artery / vein", "suprascapular artery|suprascapular vessels|suprascapular vein"],
+      ["r", "Nerve roots themselves (intraneural injection)", "nerve roots|roots|intraneural|c5 root|c6 root"],
+      ["z", "Vagus nerve", "vagus"],
+      ["z", "Thoracic duct (left side)", "thoracic duct|lymphatic duct"]
+    ]
+  },
+  {
+    id: "k_shouldersurg",
+    cat: "Nerve blocks",
+    q: "Name a shoulder or proximal arm operation that an interscalene block can cover.",
+    a: [
+      ["c", "Rotator cuff repair", "rotator cuff|cuff repair"],
+      ["c", "Shoulder arthroplasty", "shoulder replacement|total shoulder|shoulder arthroplasty|reverse shoulder"],
+      ["c", "Shoulder arthroscopy", "arthroscopy|shoulder scope|shoulder arthroscopic"],
+      ["c", "Proximal humerus fracture fixation", "proximal humerus|humerus fracture|humeral fracture orif|orif humerus"],
+      ["u", "Shoulder dislocation reduction", "shoulder dislocation|glenohumeral dislocation|shoulder reduction"],
+      ["u", "Clavicle fracture fixation", "clavicle fracture|clavicle orif|collarbone"],
+      ["u", "Acromioclavicular joint repair", "ac joint|acromioclavicular|ac joint repair"],
+      ["u", "Labral repair (Bankart / SLAP)", "labral repair|bankart|slap repair|labrum"],
+      ["u", "Subacromial decompression", "subacromial decompression|acromioplasty|impingement surgery"],
+      ["r", "Manipulation under anesthesia for frozen shoulder", "frozen shoulder|adhesive capsulitis|manipulation under anesthesia|mua"],
+      ["r", "Biceps tenodesis", "biceps tenodesis|biceps tendon repair"],
+      ["r", "Latarjet procedure", "latarjet|coracoid transfer"],
+      ["z", "Open reduction of shoulder dislocation", "open reduction shoulder|open shoulder stabilization"]
+    ]
+  },
+  {
+    id: "k_phrenicreduce",
+    cat: "Nerve blocks",
+    q: "Name a way to lower the chance of hemidiaphragmatic paralysis when anesthetizing the shoulder.",
+    a: [
+      ["c", "Use a lower volume of local anesthetic", "lower volume|low volume|less volume|reduce volume|smaller volume"],
+      ["c", "Suprascapular nerve block instead", "suprascapular|suprascapular block"],
+      ["u", "Lower concentration of local anesthetic", "lower concentration|dilute|diluted local|low concentration"],
+      ["u", "Superior trunk block", "superior trunk|superior trunk block"],
+      ["u", "Costoclavicular or infraclavicular approach", "costoclavicular|infraclavicular|infraclavicular approach"],
+      ["u", "Suprascapular plus axillary nerve block", "axillary nerve block|suprascapular and axillary|axillary suprascapular"],
+      ["u", "Inject lower in the neck (away from C5 root)", "inject lower|distal injection|more caudal|lower approach|caudal injection"],
+      ["r", "Extrafascial / more lateral injection (stay outside the sheath)", "extrafascial|lateral injection|outside the sheath|extra fascial"],
+      ["r", "Avoid the block in severe lung disease", "avoid in copd|severe lung disease|avoid block|skip interscalene|pulmonary disease"],
+      ["r", "Intra-articular or periarticular infiltration", "periarticular infiltration|intra articular|local infiltration|liposomal infiltration"],
+      ["z", "Supraclavicular block with reduced volume", "low volume supraclavicular|supraclavicular|reduced volume supraclavicular"],
+      ["z", "Anterior suprascapular block", "anterior suprascapular|suprascapular anterior approach"]
+    ]
+  },
+  {
+    id: "k_plexuscomponent",
+    cat: "Nerve blocks",
+    q: "Name a root, trunk, cord, or branch of the brachial plexus.",
+    a: [
+      ["c", "C5 root", "c5|c5 root|c5 nerve"],
+      ["c", "Median nerve", "median"],
+      ["c", "Ulnar nerve", "ulnar"],
+      ["c", "Radial nerve", "radial"],
+      ["c", "Musculocutaneous nerve", "musculocutaneous|mcn"],
+      ["u", "Axillary nerve", "axillary nerve|circumflex humeral nerve"],
+      ["u", "Superior trunk", "upper trunk|superior trunk"],
+      ["u", "Middle trunk", "middle trunk"],
+      ["u", "Inferior trunk", "lower trunk|inferior trunk"],
+      ["u", "Lateral cord", "lateral cord"],
+      ["u", "Posterior cord", "posterior cord"],
+      ["u", "Medial cord", "medial cord"],
+      ["u", "T1 root", "t1|t1 root|t1 nerve"],
+      ["u", "Suprascapular nerve", "suprascapular nerve"],
+      ["r", "Long thoracic nerve", "long thoracic"],
+      ["r", "Dorsal scapular nerve", "dorsal scapular"],
+      ["r", "Thoracodorsal nerve", "thoracodorsal|middle subscapular nerve"],
+      ["r", "Medial pectoral nerve", "medial pectoral"],
+      ["r", "Lateral pectoral nerve", "lateral pectoral"],
+      ["r", "Medial antebrachial cutaneous nerve", "medial antebrachial cutaneous|medial cutaneous nerve of forearm|mabc"],
+      ["z", "Nerve to subclavius", "nerve to subclavius|subclavius nerve"],
+      ["z", "Upper subscapular nerve", "upper subscapular|lower subscapular|subscapular nerve"],
+      ["z", "Medial brachial cutaneous nerve", "medial brachial cutaneous|medial cutaneous nerve of arm"]
+    ]
+  },
+  {
+    id: "k_motortest",
+    cat: "Nerve blocks",
+    q: "Name a bedside motor movement used to see which nerve of the arm is blocked or injured.",
+    a: [
+      ["c", "Wrist extension (radial nerve)", "wrist extension|extend wrist|wrist drop|extend the wrist"],
+      ["c", "Thumb opposition (median nerve)", "thumb opposition|oppose thumb|opposition|pinch"],
+      ["c", "Finger spreading (ulnar nerve)", "finger abduction|spread fingers|finger spread|finger adduction|cross fingers"],
+      ["c", "Elbow flexion (biceps)", "elbow flexion|flex elbow|bend elbow|biceps flexion"],
+      ["u", "Shoulder abduction (deltoid)", "shoulder abduction|abduct arm|raise arm|deltoid"],
+      ["u", "Thumb extension (thumbs-up)", "thumb extension|thumbs up|hitchhiker|extend thumb|thumb abduction radial"],
+      ["u", "OK sign (anterior interosseous nerve)", "ok sign|okay sign|pinch with tip of thumb and index|circle sign"],
+      ["u", "Forearm pronation (pronator teres)", "forearm pronation|pronation|pronate"],
+      ["u", "Fist making / finger flexion", "make a fist|fist|finger flexion|flex fingers"],
+      ["r", "Elbow extension (triceps)", "elbow extension|triceps|extend elbow"],
+      ["r", "Forearm supination (supinator and biceps)", "supination|supinate"],
+      ["r", "Thumb adduction (Froment paper test)", "thumb adduction|froment|paper grip|adduct thumb"],
+      ["r", "Index finger flexion (pointing)", "index finger flexion|point finger|pointing index|benediction hand"],
+      ["z", "Scapular winging test (wall push-up)", "scapular winging|wall push|winged scapula|push against wall"]
+    ]
+  },
+  {
+    id: "k_infraclavview",
+    cat: "Nerve blocks",
+    q: "Name a structure on the sonoanatomy view of an infraclavicular brachial plexus block.",
+    a: [
+      ["c", "Axillary artery", "axillary artery|artery|subclavian artery"],
+      ["c", "Axillary vein", "axillary vein|vein"],
+      ["c", "Pectoralis major muscle", "pectoralis major|pec major"],
+      ["c", "Pectoralis minor muscle", "pectoralis minor|pec minor"],
+      ["u", "Lateral cord", "lateral cord"],
+      ["u", "Posterior cord", "posterior cord"],
+      ["u", "Medial cord", "medial cord"],
+      ["u", "Pleura", "pleura|pleural line"],
+      ["u", "Ribs (with acoustic shadow)", "rib|ribs"],
+      ["u", "Coracoid process (landmark for probe placement)", "coracoid|coracoid process"],
+      ["r", "Thoracoacromial artery", "thoracoacromial artery|thoracoacromial"],
+      ["r", "Cephalic vein", "cephalic vein|cephalic"],
+      ["r", "Serratus anterior muscle", "serratus anterior|serratus"],
+      ["z", "Clavipectoral fascia", "clavipectoral fascia|costocoracoid membrane"],
+      ["z", "Subscapularis muscle", "subscapularis"],
+      ["z", "Lateral pectoral nerve", "lateral pectoral nerve"],
+      ["z", "Acoustic enhancement behind the artery", "posterior acoustic enhancement|enhancement behind artery|acoustic enhancement"]
+    ]
+  },
+  {
+    id: "k_axillaryview",
+    cat: "Nerve blocks",
+    q: "Name a structure you identify on the sonoanatomy view for an axillary brachial plexus block.",
+    a: [
+      ["c", "Axillary artery", "axillary artery|artery"],
+      ["c", "Median nerve", "median nerve|median"],
+      ["c", "Ulnar nerve", "ulnar nerve|ulnar"],
+      ["c", "Radial nerve", "radial nerve|radial"],
+      ["u", "Musculocutaneous nerve", "musculocutaneous nerve|musculocutaneous"],
+      ["u", "Axillary vein(s)", "axillary vein|veins|vein|basilic vein"],
+      ["u", "Coracobrachialis muscle", "coracobrachialis"],
+      ["u", "Biceps brachii muscle", "biceps|biceps brachii"],
+      ["u", "Triceps muscle", "triceps|triceps brachii"],
+      ["u", "Humerus", "humerus|humeral shaft"],
+      ["r", "Conjoint tendon (latissimus dorsi and teres major)", "conjoint tendon|latissimus tendon|teres major tendon|latissimus dorsi|teres major"],
+      ["r", "Pectoralis major muscle", "pectoralis major|pec major"],
+      ["r", "Fascial plane between biceps and coracobrachialis", "fascial plane|intermuscular plane|biceps coracobrachialis plane"],
+      ["r", "Medial antebrachial cutaneous nerve", "medial antebrachial cutaneous|mabc|medial cutaneous nerve of forearm"],
+      ["z", "Intercostobrachial nerve", "intercostobrachial"],
+      ["z", "Brachial artery branching (profunda brachii)", "profunda brachii|deep brachial artery|brachial artery"]
+    ]
+  },
+  {
+    id: "k_supraclavsafe",
+    cat: "Nerve blocks",
+    q: "Name a way to reduce the risk of pneumothorax during a supraclavicular block.",
+    a: [
+      ["c", "Visualize the needle tip at all times", "visualize needle tip|see the tip|track needle|needle visualization|visualize needle"],
+      ["c", "Use an in-plane approach", "in plane|in-plane|in plane approach|long axis needle"],
+      ["c", "Identify the first rib and pleura beforehand", "identify first rib|identify pleura|first rib|pleura|identify landmarks"],
+      ["u", "Direct the needle lateral to medial, away from the lung", "lateral to medial|lateral approach|away from lung|direct needle away"],
+      ["u", "Aim toward the rib, not the pleura", "aim toward rib|aim for rib|target rib|keep tip over rib"],
+      ["u", "Use a shallow trajectory toward the plexus", "shallow trajectory|shallow angle|superficial approach"],
+      ["u", "Avoid deep needle advancement past the plexus", "avoid deep advancement|do not go too deep|avoid overshoot|stop at plexus"],
+      ["u", "Use a short, short-bevel needle", "short needle|short bevel|short beveled needle"],
+      ["r", "Switch to an infraclavicular or other approach in high-risk patients", "infraclavicular|choose alternate block|other approach|alternate approach|high risk patients"],
+      ["r", "Avoid bilateral blocks", "avoid bilateral|no bilateral|single side only"],
+      ["r", "Coordinate probe position to see the subclavian artery and rib junction", "corner pocket|subclavian artery|artery rib junction|identify subclavian"],
+      ["r", "Use caution in emphysema or hyperinflated lungs", "emphysema|copd|hyperinflation|bullae"],
+      ["z", "Pause injection and re-scan if air or lung sliding is seen", "lung sliding|re scan|scan lung|stop injection"]
+    ]
+  },
+  {
+    id: "l_catheterpitfall",
+    cat: "Nerve blocks",
+    q: "Name a reason a continuous perineural catheter infusion may fail or stop working.",
+    a: [
+      ["c", "Catheter dislodgement (pulled out)", "dislodgement|dislodged|pulled out|fell out|catheter came out|displaced"],
+      ["c", "Leakage at the insertion site", "leakage|leak|leaking|leaks at skin|insertion site leak"],
+      ["c", "Catheter tip migrated away from the nerve", "tip migration|migrated|catheter migration|moved away from nerve|tip moved"],
+      ["u", "Catheter kinked or occluded", "kink|kinked|occlusion|occluded|blocked catheter|clogged"],
+      ["u", "Pump malfunction or empty reservoir", "pump failure|pump malfunction|empty reservoir|pump empty|battery dead"],
+      ["u", "Tip placed too far from the nerve initially", "poor initial placement|malpositioned|tip too far|not near nerve|bad placement"],
+      ["u", "Insufficient infusion rate or concentration", "low rate|too dilute|inadequate dose|low concentration|underdosed"],
+      ["r", "Catheter advanced too far past the target", "over-advanced|advanced too far|too deep|threaded too far"],
+      ["r", "Leakage along fascial channels from multiple punctures", "fascial channels|multiple punctures|leak along fascia|tracking along fascia"],
+      ["r", "Insufficient dressing or securement", "poor dressing|poor securement|loose dressing|dressing failure|unsecured"],
+      ["z", "Catheter fracture or shearing", "shearing|sheared|fracture of catheter|catheter break|broken catheter|snapped"],
+      ["z", "Air bubble or disconnected tubing", "air bubble|disconnected tubing|tubing disconnect|disconnection|loose connector"]
+    ]
+  },
+  {
+    id: "l_catheterbenefit",
+    cat: "Nerve blocks",
+    q: "Name a reason to choose a continuous perineural catheter instead of a single-shot block.",
+    a: [
+      ["c", "Prolonged analgesia beyond single-injection duration", "prolonged analgesia|longer duration|extended pain relief|long lasting|prolonged block"],
+      ["c", "Painful multi-day recovery after surgery", "multi-day pain|severe postoperative pain|postoperative pain|prolonged surgery pain|major surgery"],
+      ["c", "Opioid-sparing", "reduce opioids|opioid sparing|less opioid|fewer opioids|decrease opioid use"],
+      ["u", "Outpatient or home analgesia", "ambulatory|home infusion|outpatient|go home|discharge with pump"],
+      ["u", "Titratable block (rate or bolus adjustment)", "titratable|adjustable|redose|bolus|rebolus|extend block"],
+      ["u", "Early physical therapy and rehab", "physiotherapy|rehab|rehabilitation|early mobilization|physical therapy|range of motion"],
+      ["u", "Fewer opioid side effects (nausea, sedation)", "less nausea|less sedation|fewer side effects|reduced ponv|opioid side effects"],
+      ["r", "Shorter hospital stay", "length of stay|shorter stay|early discharge|reduce admission"],
+      ["r", "Sympathectomy-related vasodilation for replantation or vascular surgery", "sympathetic block|replantation|vasodilation|digit replant|vascular spasm"],
+      ["r", "Complex regional pain syndrome treatment", "crps|reflex sympathetic dystrophy|chronic pain|neuropathic pain"],
+      ["r", "Phantom limb pain prevention after amputation", "phantom limb|amputation|stump pain|phantom pain"],
+      ["z", "Rib fracture analgesia", "rib fractures|chest trauma|flail chest"]
+    ]
+  },
+  {
+    id: "l_catheterinsert",
+    cat: "Nerve blocks",
+    q: "Name a technique or step that helps secure a perineural catheter and limit leakage after insertion.",
+    a: [
+      ["c", "Skin adhesive or tissue glue", "skin glue|dermabond|cyanoacrylate|tissue adhesive|adhesive|glue"],
+      ["c", "Transparent occlusive dressing", "tegaderm|clear dressing|occlusive dressing|sterile dressing"],
+      ["c", "Tunneling the catheter", "tunneling|tunnel|subcutaneous tunnel|tunnelling"],
+      ["u", "Adhesive anchoring device or catheter clip", "statlock|catheter clip|securement device|anchor device|catheter anchor|fixation device"],
+      ["u", "Marking the skin depth of the catheter", "mark depth|centimeter marking|record depth|note depth"],
+      ["u", "Shallow needle angle during insertion", "shallow angle|low angle|parallel to skin|shallow insertion"],
+      ["u", "Limiting tip advancement beyond needle (2-3 cm)", "2 to 3 cm|short advancement|limit advancement|few cm past needle|minimal threading"],
+      ["r", "Preserving the needle track by threading through the Tuohy while it is stable", "tuohy needle|stable needle|threading through needle|keep needle still"],
+      ["r", "Avoiding multiple fascial punctures", "single puncture|one puncture|minimize punctures|fewer punctures"],
+      ["r", "Injecting saline or local through the needle to open the space first", "saline hydrodissection|pre-fill space|open space|inject through needle|fluid distension|hydrodissect"],
+      ["r", "Needle in-plane technique for catheter placement", "in plane|in-plane|visualize catheter|long axis needle"],
+      ["z", "Confirming catheter tip with ultrasound by injecting through it", "inject through catheter|confirm tip|test injection|visualize spread through catheter|air test"],
+      ["z", "Looping catheter to reduce pull-out", "loop|looped catheter|coiling|slack|strain relief"]
+    ]
+  },
+  {
+    id: "l_sciaticsubglute",
+    cat: "Nerve blocks",
+    q: "Name a structure seen on the subgluteal sciatic nerve ultrasound view.",
+    a: [
+      ["c", "Sciatic nerve", "sciatic|sciatic nerve|nerve"],
+      ["c", "Gluteus maximus muscle", "gluteus maximus|glute max|gluteal muscle|gluteus"],
+      ["c", "Ischial tuberosity", "ischial tuberosity|ischium|ischial"],
+      ["u", "Greater trochanter", "greater trochanter|trochanter"],
+      ["u", "Biceps femoris long head", "biceps femoris|hamstring|long head biceps"],
+      ["u", "Quadratus femoris muscle", "quadratus femoris|quadratus"],
+      ["u", "Posterior femoral cutaneous nerve", "pfcn|posterior cutaneous nerve of thigh|posterior femoral cutaneous"],
+      ["r", "Inferior gluteal artery", "inferior gluteal artery|gluteal artery"],
+      ["r", "Femur", "femur|femoral shaft|bone"],
+      ["r", "Subcutaneous fat and fascia", "subcutaneous tissue|fat|fascia|subcutaneous fat"],
+      ["r", "Gluteal fascia between maximus and quadratus femoris", "fascial plane|gluteal fascia|fascial layers"],
+      ["z", "Adductor magnus muscle", "adductor magnus|adductor"],
+      ["z", "Semitendinosus muscle", "semitendinosus"],
+      ["z", "Gemelli and obturator internus tendon", "gemelli|obturator internus|gemellus|obturator tendon"]
+    ]
+  },
+  {
+    id: "l_sciaticapproach",
+    cat: "Nerve blocks",
+    q: "Name an approach or level at which the sciatic nerve can be blocked under ultrasound.",
+    a: [
+      ["c", "Popliteal approach", "popliteal|popliteal fossa|popliteal sciatic"],
+      ["c", "Subgluteal approach", "subgluteal|subgluteal sciatic"],
+      ["c", "Transgluteal approach", "transgluteal|gluteal|posterior approach|labat"],
+      ["u", "Parasacral approach", "parasacral|mansour"],
+      ["u", "Anterior approach", "anterior sciatic|anterior|anterior thigh"],
+      ["u", "Lateral popliteal approach", "lateral popliteal|lateral decubitus popliteal"],
+      ["r", "Mid-thigh approach", "mid thigh|midthigh|mid-thigh sciatic|mid femoral"],
+      ["r", "Lateral (supine) approach", "supine lateral|lateral approach supine|lateral thigh"],
+      ["r", "Infragluteal approach (Raj)", "infragluteal|raj|raj approach"],
+      ["r", "Distal thigh approach", "distal thigh|distal sciatic|above popliteal crease"],
+      ["z", "Lithotomy position approach", "lithotomy|lithotomy sciatic"],
+      ["z", "Prone popliteal approach", "prone popliteal|prone"]
+    ]
+  },
+  {
+    id: "l_popbranches",
+    cat: "Nerve blocks",
+    q: "Name a landmark or structure used to find the popliteal sciatic block site and its terminal branches.",
+    a: [
+      ["c", "Popliteal artery", "popliteal artery|artery"],
+      ["c", "Popliteal vein", "popliteal vein|vein"],
+      ["c", "Popliteal crease", "popliteal crease|crease|skin crease|knee crease"],
+      ["c", "Tibial nerve", "tibial|tibial nerve"],
+      ["c", "Common peroneal nerve", "common peroneal|common fibular|peroneal nerve|peroneal|fibular nerve"],
+      ["u", "Sciatic bifurcation", "bifurcation|split|branching|sciatic division|nerve split"],
+      ["u", "Biceps femoris", "biceps femoris|biceps|hamstring lateral"],
+      ["u", "Semimembranosus and semitendinosus", "semimembranosus|semitendinosus|medial hamstrings"],
+      ["u", "Femur (popliteal plane)", "femur|femoral condyle|condyles|bone"],
+      ["r", "Epineural sheath surrounding both nerves", "epineural sheath|common sheath|paraneural sheath|sheath"],
+      ["z", "Fibular head (peroneal follow-up)", "fibular head|head of fibula|peroneal head|fibula"],
+      ["z", "Sural nerve (formed from tibial and peroneal branches)", "sural|sural nerve"]
+    ]
+  },
+  {
+    id: "l_anklesonoanat",
+    cat: "Nerve blocks",
+    q: "Name a landmark or structure used to find one of the five nerves for an ankle block.",
+    a: [
+      ["c", "Posterior tibial artery", "posterior tibial artery|pta|tibial artery"],
+      ["c", "Medial malleolus", "medial malleolus|malleolus|medial ankle"],
+      ["c", "Anterior tibial artery", "anterior tibial artery|dorsalis pedis|ata|dorsalis pedis artery"],
+      ["c", "Tibia", "tibia|distal tibia|shin"],
+      ["u", "Small saphenous vein", "small saphenous|lesser saphenous|saphenous vein small|short saphenous"],
+      ["u", "Extensor hallucis longus tendon", "extensor hallucis longus|ehl|hallucis longus"],
+      ["u", "Achilles tendon", "achilles|calcaneal tendon|achilles tendon"],
+      ["u", "Lateral malleolus", "lateral malleolus|fibular malleolus|lateral ankle"],
+      ["r", "Great saphenous vein", "great saphenous|greater saphenous|long saphenous|gsv"],
+      ["r", "Extensor digitorum longus tendon", "extensor digitorum longus|edl|digitorum longus"],
+      ["r", "Flexor hallucis longus tendon", "flexor hallucis longus|fhl"],
+      ["r", "Fibula", "fibula|distal fibula"],
+      ["z", "Peroneus brevis and longus tendons", "peroneal tendons|peroneus tendons|peroneus brevis|peroneus longus|fibularis"],
+      ["z", "Tibialis posterior tendon", "tibialis posterior|posterior tibialis|tom dick harry"]
+    ]
+  },
+  {
+    id: "l_femoralnerve",
+    cat: "Nerve blocks",
+    q: "Name a muscle or area affected by a femoral nerve block.",
+    a: [
+      ["c", "Quadriceps femoris", "quadriceps|quad|quads|knee extensors|quadriceps femoris"],
+      ["c", "Anterior thigh skin", "anterior thigh|skin anterior thigh|front of thigh|thigh skin"],
+      ["c", "Medial leg skin (saphenous territory)", "saphenous|medial leg|medial calf|medial ankle|saphenous territory"],
+      ["u", "Sartorius", "sartorius"],
+      ["u", "Pectineus", "pectineus"],
+      ["u", "Knee joint (anteromedial capsule)", "knee|knee joint|knee capsule|patella"],
+      ["u", "Rectus femoris", "rectus femoris"],
+      ["r", "Vastus medialis", "vastus medialis|vmo"],
+      ["r", "Vastus lateralis", "vastus lateralis"],
+      ["r", "Vastus intermedius", "vastus intermedius"],
+      ["r", "Hip joint (anterior capsule)", "hip|hip joint|hip capsule|anterior hip"],
+      ["z", "Femoral shaft periosteum", "femur|femoral shaft|periosteum|femur fracture|bone"]
+    ]
+  },
+  {
+    id: "l_thighsurgery",
+    cat: "Nerve blocks",
+    q: "Name a lower extremity surgery for which a sciatic block is appropriate.",
+    a: [
+      ["c", "Foot and ankle surgery", "foot surgery|ankle surgery|foot|ankle|bunionectomy"],
+      ["c", "Ankle fracture fixation", "ankle fracture|orif ankle|malleolar fracture|ankle orif"],
+      ["c", "Achilles tendon repair", "achilles repair|achilles tendon|tendo achilles"],
+      ["u", "Below-knee amputation", "bka|below knee amputation|transtibial amputation|amputation"],
+      ["u", "Tibial plateau or tibial shaft fracture", "tibia fracture|tibial fracture|tibial plateau|tib fib"],
+      ["u", "Total knee arthroplasty (posterior knee)", "tka|knee replacement|total knee|knee arthroplasty|posterior knee"],
+      ["u", "Foot debridement or ulcer surgery", "diabetic foot|debridement|foot ulcer|toe amputation"],
+      ["r", "ACL reconstruction", "acl|acl repair|anterior cruciate|cruciate"],
+      ["r", "Hindfoot or midfoot fusion", "arthrodesis|foot fusion|ankle fusion|triple arthrodesis"],
+      ["r", "Calcaneal fracture repair", "calcaneus|heel fracture|calcaneal"],
+      ["r", "Hammertoe correction", "hammertoe|toe surgery|toe deformity"],
+      ["z", "Tourniquet pain control (thigh or calf)", "tourniquet|tourniquet pain|calf tourniquet"],
+      ["z", "Lisfranc injury fixation", "lisfranc|tarsometatarsal|midfoot fixation"]
+    ]
+  },
+  {
+    id: "l_interscalenecath",
+    cat: "Nerve blocks",
+    q: "Name a challenge or complication specific to continuous interscalene, supraclavicular, or infraclavicular catheters.",
+    a: [
+      ["c", "Phrenic nerve palsy (diaphragm paralysis)", "phrenic nerve|diaphragm paralysis|hemidiaphragm|phrenic palsy|phrenic"],
+      ["c", "Catheter dislodgement with neck or arm movement", "dislodgement|dislodged|movement|neck movement|pulled out"],
+      ["c", "Leakage of local anesthetic at the skin", "leakage|leak|leaking|skin leak"],
+      ["u", "Horner syndrome", "horners|horner|ptosis miosis anhidrosis"],
+      ["u", "Hoarseness (recurrent laryngeal nerve block)", "hoarseness|recurrent laryngeal|voice change|rln block"],
+      ["u", "Vascular puncture (subclavian or axillary vessels)", "vascular puncture|subclavian artery|axillary artery|hematoma|bleeding"],
+      ["u", "Pneumothorax", "pneumothorax|ptx|pleural puncture|lung puncture"],
+      ["r", "Intravascular catheter migration", "intravascular|vascular migration|catheter in vessel"],
+      ["r", "Catheter lying in the wrong fascial plane", "wrong plane|incorrect plane|fascial misplacement|malposition"],
+      ["r", "Infection at insertion site", "infection|site infection|catheter infection"],
+      ["r", "Neck or shoulder dressing disruption", "dressing disrupted|dressing failure|poor dressing|wet dressing"],
+      ["z", "Epidural or neuraxial spread", "epidural spread|neuraxial|intrathecal spread|total spinal"]
+    ]
+  },
+  {
+    id: "l_sensorytibial",
+    cat: "Nerve blocks",
+    q: "Name a skin area of the foot or leg that a popliteal sciatic block anesthetizes.",
+    a: [
+      ["c", "Plantar foot", "plantar|sole|sole of foot|plantar surface"],
+      ["c", "Dorsum of foot", "dorsal foot|dorsum|top of foot|dorsal"],
+      ["c", "Lateral foot", "lateral foot|lateral border|outer foot"],
+      ["u", "Toes", "toes|digits|phalanges"],
+      ["u", "Heel", "heel|calcaneus"],
+      ["u", "Lateral calf", "lateral calf|lateral leg|lateral lower leg"],
+      ["u", "Posterior calf", "posterior calf|back of calf|calf"],
+      ["r", "Lateral malleolus region", "lateral malleolus|lateral ankle|ankle lateral"],
+      ["r", "Ankle joint", "ankle|ankle joint|tibiotalar"],
+      ["r", "Web space between first and second toes (deep peroneal)", "first web space|first dorsal web|web space|great toe web"],
+      ["z", "Tibia and fibula periosteum (lateral part)", "periosteum|bone|tibia|fibula|lower leg bone"],
+      ["z", "Subtalar and midfoot joints", "subtalar|midfoot|mid foot|tarsal joints"]
+    ]
+  },
+  {
+    id: "m_rpocmimic",
+    cat: "OB / GYN",
+    q: "Name a mimic or pitfall when looking for retained products of conception on pelvic ultrasound.",
+    a: [
+      ["c", "Blood clot (hematometra)", "blood clot|clot|hematometra|intrauterine clot|hematoma"],
+      ["u", "Fibroids (heterogeneous uterus)", "fibroid|fibroids|leiomyoma|myoma|heterogeneous uterus"],
+      ["u", "Endometritis", "endometritis|uterine infection"],
+      ["u", "Menstrual cycle phase (secretory endometrium)", "secretory phase|menstrual phase|cycle phase|secretory endometrium|menstrual cycle"],
+      ["r", "Molar pregnancy", "molar|molar pregnancy|hydatidiform mole|gestational trophoblastic disease|gtd"],
+      ["r", "Cervical stenosis", "cervical stenosis|stenotic cervix|blocked cervix"],
+      ["r", "Absent Doppler flow despite retained tissue", "negative doppler|no doppler flow|absent vascularity|avascular retained tissue|false negative doppler"],
+      ["r", "Poor transabdominal windows (bowel gas, bladder fullness)", "transabdominal limitation|bowel gas|bladder fullness|empty bladder|full bladder|poor window"],
+      ["z", "Adenomyosis", "adenomyosis"],
+      ["z", "Endometrial polyp", "polyp|endometrial polyp"],
+      ["z", "Intrauterine device or adhesions (Asherman)", "iud|intrauterine device|asherman|adhesions|synechiae"],
+      ["z", "Endometrial hyperplasia or carcinoma", "hyperplasia|endometrial cancer|endometrial carcinoma|endometrial hyperplasia"]
+    ]
+  },
+  {
+    id: "m_rpoccontext",
+    cat: "OB / GYN",
+    q: "Name a recent event or situation after which retained products of conception can occur.",
+    a: [
+      ["c", "Miscarriage (spontaneous abortion)", "miscarriage|spontaneous abortion|incomplete abortion|pregnancy loss"],
+      ["c", "Vaginal delivery", "vaginal delivery|childbirth|delivery|postpartum|birth"],
+      ["c", "Surgical abortion (D&C)", "surgical abortion|d&c|dilation and curettage|dilatation and curettage|curettage|termination of pregnancy|induced abortion"],
+      ["u", "Medical abortion (misoprostol or mifepristone)", "medical abortion|misoprostol|mifepristone|medication abortion"],
+      ["u", "Cesarean delivery", "cesarean|c-section|caesarean|c section"],
+      ["u", "Retained placenta", "retained placenta|placenta accreta|placenta not delivered"],
+      ["r", "Second-trimester loss or stillbirth", "stillbirth|fetal demise|second trimester loss|intrauterine fetal death|iufd"],
+      ["r", "Preterm delivery", "preterm delivery|premature birth|preterm birth|preterm labor"],
+      ["r", "Molar pregnancy evacuation", "molar pregnancy|mole evacuation|hydatidiform mole"]
+    ]
+  },
+  {
+    id: "m_kanavel",
+    cat: "MSK / Soft tissue",
+    q: "Name a clinical sign or ultrasound finding of flexor tenosynovitis of the finger.",
+    a: [
+      ["c", "Pain with passive extension", "pain passive extension|passive extension|pain on passive stretch|pain with passive finger extension|passive stretch pain"],
+      ["c", "Finger held in flexion", "flexed posture|finger held in flexion|semi-flexed finger|flexed finger|flexion posture|digit flexed"],
+      ["c", "Tenderness along the flexor tendon sheath", "sheath tenderness|tenderness along flexor sheath|tenderness over tendon sheath|flexor sheath tenderness|tendon sheath tenderness"],
+      ["c", "Fusiform swelling of the digit (sausage digit)", "fusiform swelling|sausage digit|sausage finger|digital swelling|swollen finger|symmetric swelling"],
+      ["u", "Hypoechoic fluid around the tendon (peritendinous effusion)", "peritendinous effusion|fluid around tendon|tendon sheath fluid|sheath effusion|anechoic fluid|fluid in sheath|effusion"],
+      ["u", "Thickened hypoechoic synovial sheath", "thickened sheath|thickened synovium|synovial thickening|thick sheath"],
+      ["r", "Hyperemia of the sheath on Doppler", "hyperemia|increased doppler flow|doppler flow|power doppler"],
+      ["r", "Overlying cellulitis (cobblestoning)", "cobblestoning|cellulitis|soft tissue edema"],
+      ["r", "Puncture wound or paronychia as source", "paronychia|puncture wound|penetrating injury|bite|entry wound"],
+      ["z", "Adjacent abscess or purulent collection", "abscess|pus|purulent collection|purulent fluid"]
+    ]
+  },
+  {
+    id: "m_ftscomp",
+    cat: "MSK / Soft tissue",
+    q: "Name a complication of delayed or untreated pyogenic flexor tenosynovitis.",
+    a: [
+      ["c", "Tendon necrosis", "tendon necrosis|necrosis|dead tendon"],
+      ["c", "Tendon rupture", "tendon rupture|rupture|ruptured tendon"],
+      ["c", "Adhesions and permanent stiffness", "adhesions|stiffness|loss of motion|contracture|reduced range of motion|decreased range of motion"],
+      ["c", "Loss of the finger (amputation)", "amputation|loss of digit|lose finger|digit loss|loss of limb"],
+      ["u", "Deep palmar space infection", "deep space infection|palmar space abscess|deep palmar abscess|spread to palm|thenar space"],
+      ["u", "Horseshoe abscess (Parona space)", "horseshoe abscess|parona space|parona|forearm abscess"],
+      ["u", "Osteomyelitis", "osteomyelitis|bone infection"],
+      ["u", "Septic arthritis", "septic arthritis|joint infection|septic joint"],
+      ["r", "Sepsis", "sepsis|bacteremia|systemic infection"],
+      ["r", "Chronic pain or complex regional pain syndrome", "chronic pain|crps|complex regional pain|regional pain syndrome"],
+      ["z", "Compartment syndrome of the hand", "compartment syndrome|hand compartment"],
+      ["z", "Skin necrosis or chronic draining sinus", "skin necrosis|sinus tract|draining sinus|chronic fistula"]
+    ]
+  },
+  {
+    id: "m_asdoppler",
+    cat: "Cardiac",
+    q: "Name a pitfall that makes Doppler quantification of aortic stenosis severity inaccurate.",
+    a: [
+      ["c", "Poor Doppler angle (not parallel to flow)", "doppler angle|poor angle|misalignment|angle of insonation|non parallel beam|bad alignment|off axis beam"],
+      ["c", "Low-flow state (reduced LV function)", "low flow|low ejection fraction|reduced lv function|lv dysfunction|low output|low gradient aortic stenosis|low stroke volume"],
+      ["u", "Eccentric jet", "eccentric jet|eccentric flow|off center jet"],
+      ["u", "Concomitant aortic regurgitation", "aortic regurgitation|aortic insufficiency|ar|concurrent regurgitation"],
+      ["u", "Error in measuring LVOT diameter", "lvot diameter|lvot measurement|lvot error|wrong lvot size|lvot diameter error"],
+      ["u", "Atrial fibrillation or irregular rhythm", "atrial fibrillation|afib|irregular rhythm|arrhythmia|variable beats|af"],
+      ["r", "Severe mitral regurgitation", "mitral regurgitation|mr|mitral insufficiency"],
+      ["r", "Mitral stenosis", "mitral stenosis|ms"],
+      ["r", "Hypertrophied LV with small cavity", "lvh|hypertrophy|small lv cavity|small ventricle|hypertrophied ventricle"],
+      ["r", "Tachycardia", "tachycardia|fast heart rate|high heart rate"],
+      ["r", "Hypertension or high afterload at time of scan", "hypertension|high blood pressure|high afterload|hypertensive"],
+      ["z", "Pressure recovery phenomenon", "pressure recovery|pressure recovery phenomenon"],
+      ["z", "Subvalvular or supravalvular obstruction contaminating the envelope", "subvalvular obstruction|dynamic lvot obstruction|hocm|supravalvular stenosis|subaortic membrane|lvot obstruction"],
+      ["z", "Wrong window (only apical view used rather than right parasternal)", "right parasternal|wrong window|single window|only apical window|suprasternal window"]
+    ]
+  },
+  {
+    id: "m_assigns",
+    cat: "Cardiac",
+    q: "Name a symptom or physical exam finding of aortic stenosis.",
+    a: [
+      ["c", "Syncope", "syncope|fainting|passing out|presyncope|near syncope"],
+      ["c", "Angina (chest pain)", "angina|chest pain"],
+      ["c", "Dyspnea on exertion", "dyspnea|shortness of breath|exertional dyspnea|sob|breathlessness"],
+      ["c", "Systolic ejection murmur", "murmur|systolic murmur|crescendo decrescendo murmur|ejection murmur|systolic ejection murmur"],
+      ["u", "Pulsus parvus et tardus", "pulsus parvus et tardus|pulsus parvus|pulsus tardus|slow rising pulse|delayed carotid upstroke|weak delayed pulse"],
+      ["u", "Narrow pulse pressure", "narrow pulse pressure|narrowed pulse pressure|low pulse pressure"],
+      ["u", "Heart failure symptoms", "heart failure|chf|congestive heart failure|orthopnea|edema"],
+      ["u", "Radiation of murmur to the carotids", "radiation to carotids|carotid radiation|radiates to neck"],
+      ["r", "Soft or single second heart sound", "soft s2|single s2|diminished s2|absent a2|paradoxical split s2|reversed splitting"],
+      ["r", "Fourth heart sound (S4)", "s4|fourth heart sound|atrial gallop"],
+      ["r", "Sustained apical impulse", "sustained apex|displaced apex|heaving apex|displaced pmi|sustained pmi"],
+      ["r", "Carotid thrill or shudder", "carotid shudder|carotid thrill|thrill"],
+      ["z", "Sudden cardiac death", "sudden death|sudden cardiac death|cardiac arrest"],
+      ["z", "Gastrointestinal bleeding from angiodysplasia (Heyde)", "heyde|gi bleed|angiodysplasia|gastrointestinal bleeding|acquired von willebrand"],
+      ["z", "Gallavardin phenomenon (murmur radiating to apex)", "gallavardin|apical radiation|murmur at apex"]
+    ]
+  },
+  {
+    id: "m_asmanage",
+    cat: "Cardiac",
+    q: "A patient with severe aortic stenosis becomes hypotensive. Name a sensible management step or thing to avoid.",
+    a: [
+      ["c", "Give fluids (preload dependent)", "fluids|iv fluids|volume|volume resuscitation|preload|fluid bolus|crystalloid"],
+      ["c", "Phenylephrine", "phenylephrine|neosynephrine|pure vasoconstrictor|alpha agonist"],
+      ["c", "Avoid vasodilators (nitrates)", "avoid nitrates|nitrates|avoid vasodilators|vasodilators|nitroglycerin|no nitro"],
+      ["u", "Norepinephrine", "norepinephrine|noradrenaline|levophed"],
+      ["u", "Avoid tachycardia", "avoid tachycardia|slow heart rate|avoid fast rate|keep rate controlled|rate control"],
+      ["u", "Keep sinus rhythm (atrial kick)", "sinus rhythm|atrial kick|atrial contraction|preserve sinus"],
+      ["u", "Early cardioversion for unstable atrial fibrillation", "cardioversion|cardiovert|electrical cardioversion|shock afib"],
+      ["r", "Avoid inotropes or epinephrine as first line", "avoid epinephrine|avoid inotropes|avoid dobutamine|epinephrine first line"],
+      ["r", "Vasopressor before intubation", "pressors before intubation|vasopressors before rsi|start pressor|push dose pressor|pre intubation vasopressor"],
+      ["r", "Reduced-dose etomidate for intubation", "etomidate|reduced dose induction|hemodynamically neutral induction|ketamine"],
+      ["r", "Noninvasive ventilation for pulmonary edema", "bipap|nippv|cpap|noninvasive ventilation|positive pressure ventilation"],
+      ["z", "Cautious diuresis", "diuretics|lasix|furosemide|cautious diuresis"],
+      ["z", "Vasopressin", "vasopressin"],
+      ["z", "Urgent valve replacement (TAVR or SAVR)", "tavr|savr|valve replacement|aortic valve replacement|valvuloplasty|balloon valvuloplasty|cardiology consult"]
+    ]
+  },
+  {
+    id: "m_covidlus",
+    cat: "Lung",
+    q: "Name a lung ultrasound finding typical of COVID-19 pneumonia.",
+    a: [
+      ["c", "B-lines", "b lines|b-lines|multiple b lines|interstitial syndrome|comet tails"],
+      ["c", "Subpleural consolidations", "subpleural consolidation|small consolidation|peripheral consolidation|consolidation"],
+      ["c", "Thickened irregular pleural line", "irregular pleura|thickened pleura|pleural line irregularity|pleural thickening|pleural line abnormality|fragmented pleural line"],
+      ["c", "Bilateral patchy posterior and basal distribution", "bilateral|patchy|posterior distribution|basal predominance|dependent distribution|multifocal|posterior inferior"],
+      ["u", "White lung (confluent B-lines)", "white lung|confluent b lines|waterfall|coalescent b lines"],
+      ["u", "Spared areas (normal A-line regions)", "spared areas|skip areas|normal areas|preserved a lines|a-lines|spared zones"],
+      ["u", "Small pleural effusion", "small effusion|minimal effusion|pleural effusion"],
+      ["r", "Air bronchograms in larger consolidations", "air bronchograms|air bronchogram|dynamic air bronchogram"],
+      ["r", "Focal B-line patches in early disease", "focal b lines|early b lines|localized b lines|few b lines"],
+      ["r", "Shred sign at consolidation border", "shred sign|shred|fractal sign"]
+    ]
+  },
+  {
+    id: "m_acscause",
+    cat: "Pediatrics",
+    q: "Name a cause or mechanism of acute chest syndrome in sickle cell disease.",
+    a: [
+      ["c", "Pneumonia (infection)", "pneumonia|infection|lung infection|bacterial infection|respiratory infection"],
+      ["c", "Fat embolism from bone marrow", "fat embolism|bone marrow embolism|marrow fat embolism|fat emboli|bone marrow infarction"],
+      ["c", "Sickling and vaso-occlusion in pulmonary vessels", "sickling|vaso occlusion|vaso-occlusion|sickled cells|vaso occlusive crisis|sequestration|pulmonary infarction|infarction"],
+      ["u", "Viral infection", "virus|viral|rsv|influenza|viral illness"],
+      ["u", "Atypical bacteria (Mycoplasma, Chlamydia)", "mycoplasma|chlamydia|atypical bacteria|atypical pneumonia"],
+      ["u", "Streptococcus pneumoniae", "strep pneumoniae|pneumococcus|streptococcus pneumoniae|s pneumoniae"],
+      ["u", "Hypoventilation and atelectasis from painful splinting", "atelectasis|splinting|hypoventilation|rib pain|hypoventilation from pain"],
+      ["r", "Opioid-induced hypoventilation", "opioids|opioid|narcotics|narcotic hypoventilation|morphine"],
+      ["r", "Asthma or reactive airway disease", "asthma|reactive airway|bronchospasm|wheezing"],
+      ["r", "Aggressive IV fluid overload (pulmonary edema)", "fluid overload|overhydration|pulmonary edema|excess fluids"],
+      ["r", "Post-surgical or anesthesia trigger", "surgery|anesthesia|postoperative|post operative|general anesthesia"],
+      ["z", "In situ pulmonary thrombosis or thromboembolism", "pulmonary embolism|thromboembolism|in situ thrombosis|pe|blood clot"]
+    ]
+  },
+  {
+    id: "m_acsmimic",
+    cat: "Pediatrics",
+    q: "Name a structure or finding that can be mistaken for lung consolidation on a pediatric chest ultrasound.",
+    a: [
+      ["c", "Spleen", "spleen|splenic tissue"],
+      ["c", "Liver", "liver|hepatic tissue|hepatic"],
+      ["c", "Thymus", "thymus|thymic tissue|thymic shadow"],
+      ["c", "Atelectasis", "atelectasis|collapsed lung|compressive atelectasis|lung collapse"],
+      ["u", "Gastric air or stomach contents", "stomach|gastric air|gastric bubble|stomach contents|gastric contents|gastric fundus"],
+      ["u", "Pleural effusion with compressed lung", "pleural effusion|effusion|compressed lung"],
+      ["u", "Mirror image artifact", "mirror artifact|mirror image|mirror"],
+      ["r", "Heart (near the left lung base)", "heart|cardiac tissue|cardiac silhouette"],
+      ["r", "Bowel loops through the diaphragm", "bowel|bowel loops|intestine|diaphragmatic hernia|colon"],
+      ["r", "Chest wall mass or lesion", "chest wall mass|chest wall lesion|tumor|chest wall|mass"],
+      ["z", "Congenital lung malformation (CPAM, sequestration)", "cpam|cystic adenomatoid|congenital lung malformation|pulmonary sequestration|congenital pulmonary airway malformation"],
+      ["z", "Mediastinal lymph nodes or mass", "lymph nodes|mediastinal mass|lymphadenopathy|mediastinal lymph node"]
+    ]
+  },
+  {
+    id: "m_fxsign",
+    cat: "MSK / Soft tissue",
+    q: "Name a sonographic sign of a fracture.",
+    a: [
+      ["c", "Cortical break or step-off", "cortical disruption|cortical break|step off|stepoff|cortical discontinuity|break in cortex|cortical step|cortical defect"],
+      ["c", "Overlying hematoma", "hematoma|overlying hematoma|soft tissue hematoma|fracture hematoma"],
+      ["u", "Periosteal elevation or hematoma", "periosteal elevation|periosteal hematoma|periosteal reaction|raised periosteum|subperiosteal hematoma"],
+      ["u", "Joint effusion adjacent to the bone (fat pad sign)", "joint effusion|fat pad sign|effusion|elevated fat pad|hemarthrosis"],
+      ["u", "Buckle or torus deformity", "buckle|torus|buckle fracture|torus fracture|cortical buckling|cortical bulge"],
+      ["r", "Angulation of the cortex", "angulation|cortical angulation|deformity|bent cortex"],
+      ["r", "Pain on sonopalpation (point tenderness under probe)", "sonopalpation|tenderness under probe|focal tenderness|point tenderness|pain under probe"],
+      ["r", "Fracture fragment displacement", "displacement|fragment|bone fragment|displaced fragment|fracture gap"],
+      ["r", "Pronator quadratus hematoma (forearm)", "pronator quadratus|pronator quadratus hematoma|pronator sign"],
+      ["z", "Reverberation or comet tail from the fracture gap", "reverberation|comet tail|fracture reverberation|ring down"],
+      ["z", "Hyperemia on Doppler at fracture site", "hyperemia|increased doppler flow|color doppler flow|doppler flow|power doppler"],
+      ["z", "Physeal widening (Salter-Harris)", "physeal widening|salter harris|growth plate widening|physeal injury|growth plate"]
+    ]
+  },
+  {
+    id: "m_shoulderview",
+    cat: "MSK / Soft tissue",
+    q: "Name a structure or landmark you identify during a shoulder ultrasound exam.",
+    a: [
+      ["c", "Supraspinatus tendon", "supraspinatus|supraspinatus tendon"],
+      ["c", "Long head of the biceps tendon", "biceps tendon|long head biceps|lhbt|long head of biceps|biceps"],
+      ["c", "Acromioclavicular joint", "ac joint|acromioclavicular|acromioclavicular joint|acromion|clavicle"],
+      ["c", "Humeral head", "humeral head|head of humerus|humerus"],
+      ["u", "Subscapularis tendon", "subscapularis|subscapularis tendon"],
+      ["u", "Infraspinatus tendon", "infraspinatus|infraspinatus tendon"],
+      ["u", "Glenoid and posterior labrum", "glenoid|labrum|posterior labrum|glenoid labrum|glenohumeral joint"],
+      ["u", "Greater tuberosity", "greater tuberosity|greater tubercle"],
+      ["u", "Lesser tuberosity", "lesser tuberosity|lesser tubercle"],
+      ["r", "Bicipital groove", "bicipital groove|intertubercular groove|biceps groove"],
+      ["r", "Subacromial-subdeltoid bursa", "subacromial bursa|subdeltoid bursa|bursa|sasd bursa"],
+      ["r", "Deltoid muscle", "deltoid|deltoid muscle"],
+      ["r", "Spine of the scapula", "scapular spine|spine of scapula|scapula"],
+      ["z", "Teres minor", "teres minor"],
+      ["z", "Rotator interval (with coracohumeral ligament)", "rotator interval|coracohumeral ligament|rotator cuff interval"],
+      ["z", "Spinoglenoid notch", "spinoglenoid notch|spinoglenoid|suprascapular notch"]
+    ]
+  },
+  {
+    id: "m_uedvtvein",
+    cat: "Vascular",
+    q: "Name a vein you would examine on an upper extremity DVT ultrasound.",
+    a: [
+      ["c", "Internal jugular vein", "internal jugular|ijv|ij|jugular|jugular vein"],
+      ["c", "Subclavian vein", "subclavian|subclavian vein"],
+      ["c", "Axillary vein", "axillary|axillary vein"],
+      ["c", "Brachial vein", "brachial|brachial vein|brachial veins"],
+      ["u", "Basilic vein", "basilic|basilic vein"],
+      ["u", "Cephalic vein", "cephalic|cephalic vein"],
+      ["u", "Radial veins", "radial vein|radial|radial veins"],
+      ["u", "Ulnar veins", "ulnar vein|ulnar|ulnar veins"],
+      ["r", "Brachiocephalic (innominate) vein", "brachiocephalic|innominate|brachiocephalic vein|innominate vein"],
+      ["r", "Internal jugular and subclavian junction", "ij subclavian junction|jugulosubclavian junction|confluence|venous angle"],
+      ["z", "Median cubital vein", "median cubital|median cubital vein|antecubital vein"]
+    ]
+  },
+  {
+    id: "m_tapsecause",
+    cat: "Cardiac",
+    q: "Name a cause of a reduced TAPSE (impaired longitudinal RV function).",
+    a: [
+      ["c", "Acute pulmonary embolism", "pulmonary embolism|pe|pulmonary embolus|clot in lungs"],
+      ["c", "Pulmonary hypertension", "pulmonary hypertension|pulmonary htn|pah|pulm htn"],
+      ["c", "Left heart failure", "heart failure|chf|left heart failure|congestive heart failure|hfref|hfpef"],
+      ["u", "Right ventricular infarction", "rv infarct|right ventricular infarction|right ventricle infarct|inferior mi|rv mi|right sided mi"],
+      ["u", "COPD or chronic lung disease", "copd|chronic lung disease|emphysema|lung disease|cor pulmonale"],
+      ["u", "Cardiomyopathy", "cardiomyopathy|dilated cardiomyopathy|biventricular failure"],
+      ["u", "Sepsis-related myocardial depression", "sepsis|septic cardiomyopathy|septic shock"],
+      ["r", "ARDS or severe hypoxia", "ards|hypoxia|hypoxemia|acute respiratory distress syndrome"],
+      ["r", "Post cardiac surgery", "cardiac surgery|after cardiac surgery|post cardiac surgery|cabg|postoperative cardiac"],
+      ["r", "Severe tricuspid regurgitation", "tricuspid regurgitation|tr|severe tr"],
+      ["z", "Arrhythmogenic right ventricular cardiomyopathy", "arvc|arrhythmogenic|arrhythmogenic cardiomyopathy|arvd"],
+      ["z", "Myocarditis", "myocarditis"],
+      ["z", "Amyloidosis or infiltrative disease", "amyloidosis|amyloid|infiltrative disease|sarcoidosis"]
+    ]
+  },
+  {
+    id: "m_pneumoperitoneumcause",
+    cat: "Abdominal",
+    q: "Name a cause of pneumoperitoneum (free air in the abdomen).",
+    a: [
+      ["c", "Perforated peptic ulcer", "perforated ulcer|peptic ulcer|gastric perforation|duodenal ulcer perforation|perforated peptic ulcer|ulcer perforation|pud"],
+      ["c", "Perforated diverticulitis", "diverticulitis|perforated diverticulum|diverticular perforation|sigmoid perforation"],
+      ["c", "Recent abdominal surgery or laparoscopy", "laparoscopy|recent surgery|postoperative|post operative|abdominal surgery|laparotomy"],
+      ["c", "Penetrating or blunt abdominal trauma", "trauma|penetrating trauma|stab wound|gunshot|blunt trauma|abdominal trauma"],
+      ["u", "Perforated appendicitis", "appendicitis|perforated appendix|appendiceal perforation|ruptured appendix"],
+      ["u", "Bowel obstruction with perforation", "bowel obstruction|obstruction|sbo|perforated obstruction"],
+      ["u", "Ischemic bowel or mesenteric ischemia", "ischemic bowel|mesenteric ischemia|bowel infarction|bowel ischemia"],
+      ["u", "Endoscopy or colonoscopy perforation", "endoscopy|colonoscopy|iatrogenic perforation|endoscopic perforation|egd"],
+      ["r", "Perforated malignancy", "cancer|tumor perforation|colon cancer|perforated malignancy|malignancy"],
+      ["r", "Toxic megacolon or inflammatory bowel disease", "toxic megacolon|ibd|crohn|ulcerative colitis|inflammatory bowel disease"],
+      ["r", "Peritoneal dialysis", "peritoneal dialysis|pd catheter|dialysis"],
+      ["r", "Gas-forming peritoneal infection", "gas forming infection|gas forming organisms|clostridial|gas forming peritonitis"],
+      ["z", "Pneumatosis cystoides rupture", "pneumatosis|pneumatosis cystoides|ruptured pneumatosis"],
+      ["z", "Vaginal air entry (douching, sexual activity, water skiing)", "vaginal insufflation|douching|sexual intercourse|water skiing|vaginal air|oral sex"],
+      ["z", "Barotrauma from mechanical ventilation", "barotrauma|mechanical ventilation|pneumomediastinum tracking|ventilator|ventilator barotrauma"],
+      ["z", "Ingested foreign body perforation", "foreign body|ingested foreign body|fish bone|toothpick|foreign body perforation"]
+    ]
+  },
+  {
+    id: "m_vtierror",
+    cat: "Cardiac",
+    q: "Name a source of error when measuring LVOT velocity time integral (VTI) for cardiac output.",
+    a: [
+      ["c", "Poor Doppler angle", "doppler angle|poor angle|misalignment|angle of insonation|off axis|angle error|non parallel"],
+      ["c", "Incorrect sample gate placement", "gate placement|wrong gate position|sample volume placement|pw gate position|sample gate|gate too far|gate in aortic valve"],
+      ["c", "Inaccurate LVOT diameter", "lvot diameter|lvot measurement|diameter error|lvot size|wrong lvot diameter"],
+      ["u", "Poor spectral envelope", "poor envelope|weak envelope|bad envelope|poor signal|poor waveform|poor tracing|noisy trace"],
+      ["u", "Irregular rhythm or atrial fibrillation", "atrial fibrillation|afib|arrhythmia|irregular rhythm|variable beats|af"],
+      ["u", "Poor acoustic windows", "poor window|body habitus|obesity|bad windows|poor acoustic window|difficult windows"],
+      ["u", "Not averaging several beats", "averaging beats|single beat|not averaging|one beat|beat to beat variability"],
+      ["r", "Aortic valve disease (stenosis or regurgitation)", "aortic stenosis|aortic regurgitation|aortic valve disease|valve disease|as|ar"],
+      ["r", "Dynamic LVOT obstruction (HOCM)", "hocm|hypertrophic cardiomyopathy|lvot obstruction|dynamic obstruction|sam|systolic anterior motion"],
+      ["r", "Intracardiac shunt", "shunt|vsd|intracardiac shunt|septal defect"],
+      ["r", "Respiratory variation or patient movement", "respiratory variation|patient movement|breathing|motion|patient motion"],
+      ["z", "Wrong tracing (mistaking aortic valve closure click or mitral regurgitation jet for LVOT flow)", "mitral regurgitation jet|wrong trace|valve click|mr jet|tracing error"],
+      ["z", "Assuming a fixed LVOT diameter between measurements", "fixed lvot|assumed diameter|constant diameter|lvot changes|assuming constant diameter"]
+    ]
   }
 ];

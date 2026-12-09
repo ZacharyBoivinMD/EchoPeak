@@ -2,7 +2,7 @@
 
 **The point-of-care ultrasound climb.** Five prompts a day, 25 seconds each. Name one thing — any correct answer climbs the mountain, and the rarer your answer, the higher you scan. Only a run of zebras reaches the 5,000 m summit.
 
-No repeats: each player's daily scan starts on the day they first play and deals the whole bank like a deck — 228 prompts means 45 days without a repeat, then the deck reshuffles (and nothing seen in the last couple of weeks comes straight back).
+No repeats: each player's daily scan starts on the day they first play and deals the whole bank like a deck — 265 prompts means 53 days without a repeat, then the deck reshuffles (and nothing seen in the last couple of weeks comes straight back).
 
 > "When you hear hoofbeats, think horses" — but the summit belongs to the zebras.
 
@@ -13,7 +13,7 @@ No repeats: each player's daily scan starts on the day they first play and deals
 | Rare | +700 m |
 | Zebra 🦓 | +1,000 m |
 
-228 prompts and 3,382 accepted answers across lung, airway, cardiac (incl. TEE, diastology, valves), cardiac arrest, FAST/trauma, shock, vascular, abdominal, bowel, hepatobiliary, renal, testicular, male GU, OB/GYN, pediatrics, neonatal, ocular, head & neck (thyroid, lymph nodes), neuro (transcranial Doppler), MSK/soft tissue, procedures, nerve blocks (sonoanatomy, LAST, agents, safety, regional indications), physics, and POCUS program management (incl. AI, contrast ultrasound, research).
+265 prompts and 3,871 accepted answers across lung, airway, cardiac (incl. TEE, diastology, valves), cardiac arrest, FAST/trauma, shock, vascular, abdominal, bowel, hepatobiliary, renal, testicular, male GU, OB/GYN, pediatrics, neonatal, ocular, head & neck (thyroid, lymph nodes), neuro (transcranial Doppler), MSK/soft tissue, procedures, nerve blocks (sonoanatomy by block, LAST, pharmacology, coverage, catheters, safety), physics, and POCUS program management (incl. AI, contrast ultrasound, research).
 
 *Educational game. Rarity tiers reflect how often learners name an answer, not disease prevalence. Not medical advice.*
 
