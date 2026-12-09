@@ -32,9 +32,9 @@ No repeats: each player's daily scan starts on the day they first play and deals
 
 Works on macOS 12 Monterey or later, on both Apple Silicon and Intel Macs.
 
-## Play in a browser (any computer)
+## Echo Peak web app (any computer or phone)
 
-Open `web/index.html` in any modern browser — no install needed. If GitHub Pages is enabled for this repo (see below), it's also playable at `https://<your-username>.github.io/<repo-name>/`.
+Play in any modern browser at **https://zacharyboivinmd.github.io/EchoPeak/** — no install needed. To keep it like an app: in Safari choose **File → Add to Dock** (Mac) or **Share → Add to Home Screen** (iPhone/iPad); in Chrome or Edge click the install icon in the address bar. You can also open `web/index.html` straight from a download of this repo.
 
 ---
 
@@ -84,7 +84,7 @@ git push origin v1.1.0
 
 A few minutes later the zip appears on the Releases page. (You can also just upload `dist/EchoPeak-mac-*.zip` by hand under **Releases → Draft a new release**.)
 
-To turn on the browser version, go to the repo's **Settings → Pages** and set **Source** to **GitHub Actions**; the Pages workflow then publishes the `web/` folder on every push to `main`.
+The **Echo Peak web app** workflow publishes the `web/` folder to GitHub Pages on every push to `main` (the repo's **Settings → Pages → Source** must be set to **GitHub Actions**).
 
 ## Project layout
 

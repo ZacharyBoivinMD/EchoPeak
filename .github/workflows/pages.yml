@@ -1,4 +1,4 @@
-name: Publish web version
+name: Echo Peak web app
 
 on:
   push:
